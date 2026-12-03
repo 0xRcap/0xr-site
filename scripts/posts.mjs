@@ -82,7 +82,7 @@ for (const o of data.offX ?? []) {
     manifest.push({
       src: `${dir}/${o.asset}`, poster: poster ? `${dir}/${poster}` : undefined,
       href: o.url, caption: `${o.client} / ${o.campaign}`,
-      client: o.client, campaign: o.campaign, views: o.views,
+      client: o.client, campaign: o.campaign, views: o.views, date: o.date,
       amplifiedBy: [], viewsWithQuotes: o.views,
     });
     console.log(`  · ${dir}/${o.asset}`.padEnd(32) + `${String(o.views).padStart(6)} views`);
@@ -91,7 +91,9 @@ for (const o of data.offX ?? []) {
   }
 }
 
-manifest.sort((a, b) => b.viewsWithQuotes - a.viewsWithQuotes);
+/* Newest first, never by views (his ruling, 2026-12-03). Undated tiles go last;
+   the sort is stable, so a tie keeps the order of posts.json. */
+manifest.sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
 writeFileSync(join(DIR, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 
 const off = (data.offX ?? []).reduce((s, o) => s + (o.views || 0), 0);

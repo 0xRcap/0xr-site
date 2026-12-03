@@ -43,6 +43,10 @@ moved under him. Old paths redirect permanently: `/index`, `/home`, `/thesis`
 go to `/`; `/studio` goes to `/work`; `/crew` and `/more` go to `/who`.
 Add a redirect whenever a page is renamed, because shared links outlive the page.
 
+**The films wall runs newest first, never by views** (his ruling, 2026-12-03). Every tile carries a date, Instagram ones included (`date` on each `offX` entry).
+
+**Quote views count on the tile** (his ask, 2026-12-03): a quote of a clip adds its views to that clip, except quotes from his own account (0xRcap, now rdrygooo) and from the post's own publisher.
+
 **No total views on the site until the total passes 1M** (his ruling). The per-film
 numbers stay. The figures on the Sail entry are canonical and come from
 `studio/clients/sail/CLIENT.md`.
