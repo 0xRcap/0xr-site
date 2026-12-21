@@ -23,7 +23,7 @@
   --paper: #FAF8F4;          /* bone, not white: warm enough to read as paper */
   --ink: #0E0D0B;
   --ink-soft: #3F3D38;
-  --tone: #8A8781;
+  --tone: #6F6C65;          /* 4.9:1 on paper; the old #8A8781 was 3.4:1 */
   --rule: #E9E7E2;
   --card-bg: #0E0D0B;
   --card-ink: #FFFFFF;
@@ -43,9 +43,9 @@
   --t-huge:  clamp(2.6rem, 9vw, 6rem);
   --t-h2:    clamp(1.7rem, 4.4vw, 2.6rem);
   --t-body:  clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
-  --t-small: 0.9rem;
-  --t-mono:  clamp(0.68rem, 0.62rem + 0.25vw, 0.78rem);
-  --t-micro: clamp(0.58rem, 0.54rem + 0.2vw, 0.66rem);
+  --t-small: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+  --t-mono:  clamp(0.76rem, 0.7rem + 0.25vw, 0.88rem);
+  --t-micro: clamp(0.67rem, 0.64rem + 0.15vw, 0.74rem);
 
   /* space: one gutter token, everything else is a multiple */
   --pad: clamp(1.25rem, 4.5vw, 1.6rem);
@@ -139,6 +139,9 @@ h2 { font-size: var(--t-h2); line-height: 1.2; margin-bottom: 1.2rem; }
   .bar .sur { display: none; }
   .bar nav a, .bar nav button { padding-inline: clamp(0.24rem, 1.9vw, 0.6rem); }
 }
+@media (min-width: 375px) {
+  .bar nav a, .bar nav button { min-width: var(--tap); justify-content: center; }
+}
 @media (max-width: 345px) {
   .bar .name { font-size: 1.05rem; }
   .bar nav a, .bar nav button { font-size: 0.72rem; }
@@ -148,7 +151,7 @@ h2 { font-size: var(--t-h2); line-height: 1.2; margin-bottom: 1.2rem; }
    The glyphs fade out across the bottom third so the links are read rather
    than decoded. Every page carries it, not just the hero. */
 .foot {
-  padding: 3.5rem var(--pad) 1.1rem; background: var(--ink); color: #6b6862;
+  padding: 3.5rem var(--pad) 1.1rem; background: var(--ink); color: #9B988F;
   font-family: var(--mono); font-size: var(--t-mono);
   letter-spacing: 0.06em; text-transform: uppercase;
   position: relative; z-index: 2; overflow: hidden;
@@ -172,7 +175,7 @@ h2 { font-size: var(--t-h2); line-height: 1.2; margin-bottom: 1.2rem; }
      ruling on 2026-09-10. */
   display: flex; align-items: center; justify-content: center;
   min-height: var(--tap); min-width: var(--tap);
-  color: #6b6862; text-decoration: none; transition: color 0.2s ease;
+  color: #9B988F; text-decoration: none; transition: color 0.2s ease;
 }
 .foot a:hover, .foot a:focus-visible { color: #fff; }
 
@@ -182,7 +185,7 @@ h2 { font-size: var(--t-h2); line-height: 1.2; margin-bottom: 1.2rem; }
    corners open it here. Both are drawn as SVG so no font has to carry
    the glyph. */
 .shot {
-  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
+  position: relative; display: block; width: 100%; aspect-ratio: var(--r, 16 / 9);
   overflow: hidden; background: var(--ink); border-radius: 2px;
   isolation: isolate;
 }
@@ -235,6 +238,8 @@ a:hover > .tile-t { color: var(--ink); }
 :where(a, summary, [role="button"]):focus-visible {
   outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px;
 }
+/* on the black bar and the footer an ink ring cannot be seen */
+.bar a:focus-visible, .foot a:focus-visible { outline: 2px solid var(--card-ink); outline-offset: -4px; border-radius: 99px; }
 
 /* the big statement: display type set between body copy, held apart by
    space rather than rules. One size everywhere it appears. */
@@ -401,6 +406,10 @@ canvas.organism.residue { z-index: 60; }
   position: relative; font-family: var(--mono); font-size: var(--t-micro); letter-spacing: 0.06em;
   color: var(--ink); background: var(--paper); border: 1.5px solid var(--edge);
   padding: 0.25em 0.55em; text-decoration: none; white-space: nowrap; text-transform: none;
+}
+/* on a phone the row is nearly as wide as the page: centred on him, it all fits */
+@media (max-width: 559px) {
+  .crew-tags, .crew-frame.end .crew-tags { left: 50%; right: auto; width: max-content; transform: translateX(-50%); bottom: calc(100% + 8px); padding-bottom: 0; }
 }
 .crew-tags .kind { background: var(--edge); }
 .crew-tags a::before { content: ""; position: absolute; inset: -12px -3px; }   /* a 44px tap, drawn small */

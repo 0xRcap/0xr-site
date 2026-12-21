@@ -144,7 +144,7 @@
     if (view === "list") { view = "now"; if (sel !== index || loaded < 0 || audio.paused) play(sel); else render(); }
     else toggle();
   };
-  const menu = () => { if (view === "now") { view = "list"; sel = index; render(); } };
+  const menu = () => { if (view === "now") { view = "list"; sel = index; render(); } else { hide(); btn.focus({ preventScroll: true }); } };   // on the list there is nowhere further back, so it closes
   const turn = (step) => {                                   // the ring: volume on Now Playing, selection on the list
     if (view === "now") {
       audio.volume = Math.max(0, Math.min(1, Math.round((audio.volume + step * 0.05) * 100) / 100));
@@ -220,7 +220,17 @@
     setTimeout(() => { if (!open) pod.hidden = true; }, REDUCED ? 0 : 380);
   };
   btn.addEventListener("click", (e) => { e.stopPropagation(); open ? hide() : show(); });
-  document.addEventListener("pointerdown", (e) => { if (open && !pod.contains(e.target) && !btn.contains(e.target)) hide(); });
+  /* a press beside the player puts it away and does only that: on a phone the
+     same tap used to open the film under the finger. The bar still answers. */
+  let spent = false;
+  document.addEventListener("pointerdown", (e) => {
+    spent = false;
+    if (open && !pod.contains(e.target) && !btn.contains(e.target)) { hide(); spent = !e.target.closest(".bar"); }
+  });
+  document.addEventListener("click", (e) => {
+    if (spent && e.detail) { e.preventDefault(); e.stopPropagation(); }
+    spent = false;
+  }, true);
   const key = (k, onBody) => {
     if (!open) return false;
     if (k === "Escape") { hide(); btn.focus(); }

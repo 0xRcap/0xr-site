@@ -8,3 +8,9 @@ package-lock.json
 crew/*.md
 crew/*.py
 crew/gen/*.py
+# the source list carries view counts and working notes (found public 2026-12-21);
+# the page reads the files npm run posts makes from it
+media/posts.json
+crew/*.txt
+crew/look-test.*
+crew/sculpt-test.html
