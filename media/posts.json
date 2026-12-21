@@ -1587,6 +1587,17 @@
             "label": "The MID 90'S wordmark"
           }
         ]
+      },
+      {
+        "cat": "Product design",
+        "note": "The shop, rebuilt and launched on 8 November 2026.",
+        "items": [
+          {
+            "poster": "alle/site.jpg",
+            "label": "allestudios.com",
+            "href": "https://allestudios.com"
+          }
+        ]
       }
     ],
     "fungi": [
@@ -1682,6 +1693,18 @@
             "href": "https://sail.money"
           }
         ]
+      },
+      {
+        "cat": "Press",
+        "note": "The 11AM interview, on agent driven finance.",
+        "items": [
+          {
+            "src": "11am/interview-591573.mp4",
+            "poster": "11am/interview-591573.jpg",
+            "label": "On agent driven finance",
+            "href": "https://x.com/11AMdotclub/status/1986591238867591573"
+          }
+        ]
       }
     ],
     "umia": [
@@ -1730,8 +1753,38 @@
     ],
     "pursuit": [
       {
+        "cat": "Brand",
+        "note": "The refresh, locked before Pursuit announced on 18 November.",
+        "items": [
+          {
+            "poster": "pursuit/brand-lockup-lit.jpg",
+            "label": "The P and the lockup, lit"
+          },
+          {
+            "poster": "pursuit/brand-app-icon.jpg",
+            "label": "The app icon"
+          },
+          {
+            "poster": "pursuit/brand-x-banner.jpg",
+            "label": "The X banner"
+          },
+          {
+            "poster": "pursuit/brand-card-evolution.jpg",
+            "label": "The card, before and now"
+          },
+          {
+            "poster": "pursuit/brand-pack.jpg",
+            "label": "The pack"
+          },
+          {
+            "poster": "pursuit/brand-pixel-players.jpg",
+            "label": "The pixel players"
+          }
+        ]
+      },
+      {
         "cat": "Film",
-        "note": "Three films: its launch on Umia, its new CMO, and a call with its co-founder.",
+        "note": "Its launch on Umia, its new CMO, and a call with its co-founder.",
         "items": [
           {
             "poster": "pursuit/launch-on-umia-373237.jpg",

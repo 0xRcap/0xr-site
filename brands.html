@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rodrigo Rivas Yassin / work</title>
+<title>Rodrigo Rivas Yassin / brands</title>
 <meta name="author" content="Rodrigo Rivas Yassin">
-<meta name="description" content="The positioning came first, every time, then the films, products and launches built on it.">
-<link rel="canonical" href="https://0xr.io/work">
+<meta name="description" content="The brands I've worked or collabed with, and what I did for each.">
+<link rel="canonical" href="https://0xr.io/brands">
 <link rel="icon" href="favicon.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rodrigo Rivas Yassin">
-<meta property="og:title" content="Rodrigo Rivas Yassin / work">
-<meta property="og:description" content="The positioning came first, every time, then the films, products and launches built on it.">
-<meta property="og:url" content="https://0xr.io/work">
+<meta property="og:title" content="Rodrigo Rivas Yassin / brands">
+<meta property="og:description" content="The brands I've worked or collabed with, and what I did for each.">
+<meta property="og:url" content="https://0xr.io/brands">
 <meta property="og:image" content="https://0xr.io/media/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rodrigo Rivas Yassin / work">
-<meta name="twitter:description" content="The positioning came first, every time, then the films, products and launches built on it.">
+<meta name="twitter:title" content="Rodrigo Rivas Yassin / brands">
+<meta name="twitter:description" content="The brands I've worked or collabed with, and what I did for each.">
 <meta name="twitter:image" content="https://0xr.io/media/card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
   .entry { border-top: 1px solid var(--rule); }
   .entry:last-of-type { border-bottom: 1px solid var(--rule); }
   .entry > summary {
-    display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 0 1.2rem;
+    display: grid; grid-template-columns: 1fr auto; gap: 0 1.2rem;
     align-items: baseline; padding: clamp(1.4rem, 4vw, 2.1rem) 0;
     cursor: pointer; list-style: none; min-height: var(--tap);
   }
@@ -158,6 +158,21 @@
     text-transform: uppercase; color: var(--card-tone); padding: 0 var(--pad);
   }
   @media (prefers-reduced-motion: reduce) { .lightbox { transition: none; } }
+
+  /* ── the brands, one line, no split between clients and partners (2026-12-21) ── */
+  .with { margin: 0 0 clamp(1.8rem, 5vw, 2.6rem); }
+  .with-lab { margin: 0 0 0.6rem; font-family: var(--mono); font-size: var(--t-micro);
+              letter-spacing: 0.16em; text-transform: uppercase; color: var(--tone); }
+  .with-names { margin: 0; max-width: 44rem; font-family: var(--display);
+                font-size: clamp(1.2rem, 3vw, 1.7rem); line-height: 1.35; color: var(--ink);
+                text-wrap: pretty; }
+  /* ── what he did on each brand: three tags, lit where he did it ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: clamp(1.8rem, 5vw, 2.6rem) 0 0;
+          padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+  .tags span { font-family: var(--mono); font-size: var(--t-micro); letter-spacing: 0.16em;
+               text-transform: uppercase; color: var(--tone); opacity: 0.4;
+               border: 1px solid currentColor; border-radius: 999px; padding: 0.3rem 0.7rem; }
+  .tags .on { color: var(--ink); opacity: 1; }
 </style>
 </head>
 <body>
@@ -165,22 +180,26 @@
     <div class="bar" id="bar">
       <a class="name" href="/">Rodrigo Rivas Yassin</a>
       <nav>
-        <a href="/work" aria-current="page">work</a>
-        <a href="/who">who</a>
+        <a href="/brands" aria-current="page">brands</a>
+        <a href="/#films">films</a>
+        <a href="/writing">writing</a>
       </nav>
     </div>
 
     <main class="page">
       <div class="wrap">
-      <h1 class="lede" data-scramble="mount" data-delay="60">Work.</h1>
+      <h1 class="lede" data-scramble="mount" data-delay="60">Brands.</h1>
 
       <div class="cases-head" data-reveal>
-        <p class="lead">What I&rsquo;ve done for each company I&rsquo;ve worked&nbsp;with.</p>
+        <p class="lead">What I&rsquo;ve done for each brand I&rsquo;ve worked&nbsp;with.</p>
       </div>
 
+      <div class="with" data-reveal>
+        <p class="with-lab">Worked or collabed with</p>
+        <p class="with-names">Umia, Pursuit, CardChase, All&eacute; Studios, Noirfonce, Sail, Fungi, Arbitrum, Base, Safe, Morpho, Gauntlet, Fluid, Cambrian, Turtle, Definitive, bond.credit, WYCF, 11AM</p>
+      </div>
       <details class="entry" id="umia">
         <summary data-scramble-host>
-          <span class="idx">01</span>
           <div><h2 data-scramble="hover" data-delay="0">Umia</h2></div>
           <span class="when">Nov 2026 &ndash; now</span>
         </summary>
@@ -192,36 +211,28 @@
           that launch on it, CardChase and Pursuit among them. Umia&rsquo;s own
           films include the one for its new site, app and brand&nbsp;direction.</p>
           <div class="cases" data-cases="umia"></div>
-          <div class="did">
-            <p class="did-lab">What I did</p>
-            <p><b>Brand strategy</b><span>messaging / art direction</span></p>
-            <p><b>Generative media production</b><span>launch films / motion design / content for socials</span></p>
-            <p><b>Go-to-market</b><span>launches / channels / partners</span></p>
-          </div>
+          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span class="on">gtm</span></p>
         </div>
       </details>
       <details class="entry" id="pursuit">
         <summary data-scramble-host>
-          <span class="idx">02</span>
           <div><h2 data-scramble="hover" data-delay="0">Pursuit</h2></div>
           <span class="when">Nov 2026 &ndash; now</span>
         </summary>
         <div class="body">
           <p>Pursuit is a dynasty fantasy sports platform, and one of the
           projects on Umia.</p>
-          <p>I made its launch film on Umia, the film that introduced its new
-          CMO on Pursuit&rsquo;s own account, and a film cut from a call with
-          its&nbsp;co-founder.</p>
+          <p>Before it announced on Umia I refreshed its brand: a new P that
+          climbs on its own light, the wordmark and lockup, the app icon, the
+          card and the pack, and the pixel world its films live in. Then came
+          the films: its launch on Umia, its new CMO on its own account, and a
+          film cut from a call with its&nbsp;co-founder.</p>
           <div class="cases" data-cases="pursuit"></div>
-          <div class="did">
-            <p class="did-lab">What I did</p>
-            <p><b>Generative media production</b><span>launch film / announcement film / short film</span></p>
-          </div>
+          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span>gtm</span></p>
         </div>
       </details>
       <details class="entry" id="noirfonce">
         <summary data-scramble-host>
-          <span class="idx">03</span>
           <div><h2 data-scramble="hover" data-delay="0">Noirfonce</h2></div>
           <span class="when">Oct 2026</span>
         </summary>
@@ -236,15 +247,11 @@
           a mask, and the shop&rsquo;s name in place of the greeting. It went
           out on their account on 31&nbsp;October.</p>
           <div class="cases" data-cases="noirfonce"></div>
-          <div class="did">
-            <p class="did-lab">What I did</p>
-            <p><b>Generative media production</b><span>short film</span></p>
-          </div>
+          <p class="tags" aria-label="What I did here"><span>brand</span><span class="on">media</span><span>gtm</span></p>
         </div>
       </details>
       <details class="entry" id="alle">
         <summary data-scramble-host>
-          <span class="idx">04</span>
           <div><h2 data-scramble="hover" data-delay="0">All&eacute; Studios</h2></div>
           <span class="when">Sep 2026 &ndash; now</span>
         </summary>
@@ -253,22 +260,17 @@
           cinema and sport, one era per collection. Before any content was
           made I worked on the positioning: what the brand stands for and
           who it is for.</p>
-          <p>Everything made since is built from it, starting with the
-          current capsule. MID 90'S, 1990s New York: AI films set inside
-          the era, and two marks for it, the AS monogram reworked and a MID
-          90'S wordmark built to match. New films and photographs ship every
-          week.</p>
+          <p>Everything made since is built from it. The MID 90'S capsule came
+          first, 1990s New York: films set inside the era, and two marks for
+          it, the AS monogram reworked and a MID 90'S wordmark built to match.
+          Then the shop, rebuilt and launched on 8 November, and the films ran
+          on from Vice City to Black Friday and&nbsp;Christmas.</p>
           <div class="cases" data-cases="alle"></div>
-          <div class="did">
-            <p class="did-lab">What I did</p>
-            <p><b>Brand strategy</b><span>positioning / logotype</span></p>
-            <p><b>Generative media production</b><span>campaign films / character systems / product films / content for socials</span></p>
-          </div>
+          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span>gtm</span></p>
         </div>
       </details>
       <details class="entry" id="sail">
         <summary data-scramble-host>
-          <span class="idx">05</span>
           <div><h2 data-scramble="hover" data-delay="0">Sail</h2></div>
           <span class="when">Oct 2025 &ndash; Sep 2026</span>
         </summary>
@@ -280,26 +282,16 @@
           market in Q1&nbsp;2026</a>.</p>
           <p>The AI films started here, and verified followers and users
           climbed once the films began shipping.</p>
-          <p>Sail is now a protocol and a harness: the first open source
-          permission layer agents can transact safely under, with Sailor on
-          top of it.</p>
           <p class="impact">$700M in autonomous volume and $1M AUM at Sail, organic,
             across roughly 1,000 Sail users and 56 yield sources integrated.</p>
           <div class="surfaces" data-position="sail"></div>
           <div class="cases" data-cases="sail"></div>
           <div class="brands" id="brands"></div>
-          <div class="did">
-            <p class="did-lab">What I did</p>
-            <p><b>Brand strategy</b><span>positioning / brand identity / logotype / typography / art direction</span></p>
-            <p><b>Generative media production</b><span>campaign films / character systems / product films / copywriting / content for socials</span></p>
-            <p><b>Product design</b><span>UI / UX / web</span></p>
-            <p><b>Go-to-market</b><span>launches / channels / activations / partnerships</span></p>
-          </div>
+          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span class="on">gtm</span></p>
         </div>
       </details>
       <details class="entry" id="fungi">
         <summary data-scramble-host>
-          <span class="idx">06</span>
           <div><h2 data-scramble="hover" data-delay="0">Fungi</h2></div>
           <span class="when">Dec 2023 &ndash; Oct 2025</span>
         </summary>
@@ -312,20 +304,9 @@
           week. I ran every surface it travelled on: brand, film, comms and
           product.</p>
           <div class="cases" data-cases="fungi"></div>
-          <div class="did">
-            <p class="did-lab">What I did</p>
-            <p><b>Brand strategy</b><span>positioning / brand identity / logotype / typography / art direction</span></p>
-            <p><b>Generative media production</b><span>character systems / product films / copywriting / content for socials</span></p>
-            <p><b>Product design</b><span>UI / UX / web</span></p>
-            <p><b>Go-to-market</b><span>launches / channels / activations / partnerships</span></p>
-          </div>
+          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span class="on">gtm</span></p>
         </div>
       </details>
-      <div class="next" data-reveal>
-        <p class="label" data-scramble>Start here</p>
-        <p class="addr"><a href="mailto:rodrigo@0xr.io?subject=A%20project">rodrigo@0xr.io</a></p>
-        <p class="what">Tell me what you are making and when it&nbsp;launches.</p>
-      </div>
 
       </div>
     </main>

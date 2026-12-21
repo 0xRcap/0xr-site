@@ -43,6 +43,8 @@ moved under him. Old paths redirect permanently: `/index`, `/home`, `/thesis`
 go to `/`; `/studio` goes to `/work`; `/crew` and `/more` go to `/who`.
 Add a redirect whenever a page is renamed, because shared links outlive the page.
 
+**The pages, since 2026-12-21** (his yes to the site audit, `studio/clients/0xr/brand/2026-12-21-site-audit.md`): one person working with founders under Umia, nothing that reads like a studio. The bar is brands / films / writing / wav, and his name goes home. `/` holds the headline, the films wall, Who and Why I'm here. `/brands` is the old work page: one entry per brand, no numbers, three tags (brand, media, gtm) lit where he did it, and one "Worked or collabed with" line with no split between clients and partners. `/writing` lists the articles from `posts.json` newest first. `/work` and `/who` redirect. Gone: the who page, Start here, Open source, Press & live (the 11AM interview now sits in the Sail entry).
+
 **The films wall runs newest first, never by views** (his ruling, 2026-12-03). Since 2026-12-21 no brand runs together: `scripts/posts.mjs` takes, for each slot, the newest film whose brand differs from the two before it. No view counts show on the tiles or in the press list (his ruling, 2026-12-21); the numbers stay in `posts.json`. Every tile carries a date, Instagram ones included (`date` on each `offX` entry).
 
 **Quote views count on the tile** (his ask, 2026-12-03): a quote of a clip adds its views to that clip, except quotes from his own account (0xRcap, now rdrygooo) and from the post's own publisher.
