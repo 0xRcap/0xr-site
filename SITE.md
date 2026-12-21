@@ -47,6 +47,8 @@ Add a redirect whenever a page is renamed, because shared links outlive the page
 
 **Quote views count on the tile** (his ask, 2026-12-03): a quote of a clip adds its views to that clip, except quotes from his own account (0xRcap, now rdrygooo) and from the post's own publisher.
 
+**X refuses the embed endpoint** (HTTP 403 for every post, seen 2026-12-21), so `npm run posts` can no longer download a clip. An X tile now builds from the clip and poster already in `media/`. A new X film goes in by hand: encode its final cut to `media/<client>/<campaign-slug>-<last 6 digits of the id>.mp4` (640x360, faststart) with a `.jpg` poster of the same name, then add the post to `posts.json`. Views and quote views are read off each post's own page in Chrome; quote cards no longer show views.
+
 **No total views on the site until the total passes 1M** (his ruling). The per-film
 numbers stay. The figures on the Sail entry are canonical and come from
 `studio/clients/sail/CLIENT.md`.
