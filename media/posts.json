@@ -1192,6 +1192,17 @@
       "asset": "christmas.mp4",
       "date": "2026-12-19",
       "note": "Play count read from the account's own reels grid, 2026-12-21, two days after posting. Tile cut from projects/alle-christmas-film/edit/cut/alle-christmas-v4-no-morning-4x5.mp4."
+    },
+    {
+      "slug": "theseus",
+      "url": "https://www.youtube.com/watch?v=YIVVL7GtiGM",
+      "account": "rdrygooo",
+      "client": "THESEUS",
+      "campaign": "Short film",
+      "views": 0,
+      "asset": "theseus.mp4",
+      "date": "2026-09-16",
+      "note": "His first short film, made for the Lumara Film Festival. A wall tile like any other since 2026-12-21 (it was a pop-up before). The tile is a 22 s excerpt from 5:50 of the 7:17 master, ~/Desktop/Archive/theseus-raw/THESEUS (2).mp4; the link opens the full film. Views not read, so not counted."
     }
   ],
   "verified": "every quote re-checked one by one against its own permalink on 2026-08-18; author and quoted-post confirmed via X syndication",
@@ -1750,11 +1761,21 @@
       {
         "kind": "article",
         "outlet": "X",
-        "author": "0xRcap",
+        "author": "rdrygooo",
+        "date": "2026-12-14",
+        "title": "the VC barbell wasn't built for the agent renaissance",
+        "cover": "writing/vc-barbell.jpg",
+        "href": "https://x.com/rdrygooo/status/2132472391762632756",
+        "source": "read off x.com/rdrygooo/articles on 2026-12-21: title, date and cover from his own article card"
+      },
+      {
+        "kind": "article",
+        "outlet": "X",
+        "author": "rdrygooo",
         "date": "2025-05-07",
         "title": "the agentic ui (for defi)",
         "cover": "writing/agentic-ui.jpg",
-        "href": "https://x.com/0xRcap/status/1920178727582904606",
+        "href": "https://x.com/rdrygooo/status/1920178727582904606",
         "source": "x.com/i/article/1920168820951449602 — author and date verified via the public oembed endpoint; title and cover supplied by Rodrigo"
       }
     ]
