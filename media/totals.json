@@ -3,17 +3,6 @@
   "since": "Dec 2025",
   "posts": 120,
   "films": 40,
-  "views": 731149,
-  "viewsOwn": 622097,
-  "viewsPartner": 109052,
-  "press": 68826,
-  "topline": {
-    "label": "organic reach",
-    "value": "4M+",
-    "unit": "impressions",
-    "note": "since 2024 (own channels, partners and amplifications)",
-    "source": "Rodrigo's own figure, whole-account reach across Sail, Fungi and 0xR since 2024. This repo audits a subset, 56 posts and 273,757 views with a per-post trail; the rest lives in the accounts' own analytics. NEEDS RODRIGO: a screenshot filed under clients/0xr/reference/ turns this from his word into a receipt."
-  },
   "brands": [
     {
       "label": "ecosystem-led growth: co-marketing, integrations and launches run with",

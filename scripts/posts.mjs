@@ -144,7 +144,11 @@ const ratioOf = (file) => {
   } catch { return undefined; }
 };
 for (const t of manifest) t.ratio = ratioOf(join(DIR, t.src));
-writeFileSync(join(DIR, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+/* These files are public on the site. View counts (off the page by his ruling,
+   2026-12-21) and our own source notes stay in posts.json, which never deploys. */
+const INTERNAL = new Set(["views", "viewsWithQuotes", "viewsOwn", "viewsPartner", "amplifiedBy", "own", "amplified", "topline", "source"]);
+const pub = (o) => JSON.stringify(o, (k, v) => (INTERNAL.has(k) ? undefined : v), 2) + "\n";
+writeFileSync(join(DIR, "manifest.json"), pub(manifest));
 
 const off = (data.offX ?? []).reduce((s, o) => s + (o.views || 0), 0);
 const all = data.posts.reduce((s, p) => s + (p.views || 0), 0) + off;
@@ -169,7 +173,7 @@ for (const [position, groups] of Object.entries(cases)) {
     links: (g.links ?? []).filter((l) => l.href && l.label),
   }));
 }
-writeFileSync(join(DIR, "cases.json"), JSON.stringify(caseOut, null, 2) + "\n");
+writeFileSync(join(DIR, "cases.json"), pub(caseOut));
 for (const [p, g] of Object.entries(caseOut)) {
   console.log(`cases ${p}: ${g.map((x) => x.cat + " (" + x.items.length + ")").join(", ")}`);
 }
@@ -177,7 +181,7 @@ for (const [p, g] of Object.entries(caseOut)) {
 // ── product surfaces, grouped by the position they belong to ──
 const productSrc = data.product ?? { items: [] };
 const productDir = (p) => (p === "fungi" ? "fungi" : "sail");
-writeFileSync(join(DIR, "product.json"), JSON.stringify({
+writeFileSync(join(DIR, "product.json"), pub({
   views: productSrc.items.reduce((s, i) => s + (i.views || 0), 0),
   items: productSrc.items.map((i) => {
     const stem = `${productDir(i.position)}/product-${i.id.slice(-6)}`;
@@ -187,7 +191,7 @@ writeFileSync(join(DIR, "product.json"), JSON.stringify({
       poster: `${stem}.jpg`, src, ratio: ratioOf(join(DIR, src ?? `${stem}.jpg`)),
     };
   }),
-}, null, 2) + "\n");
+}));
 console.log(`product: ${productSrc.items.length} surfaces`);
 
 // ── press and live — appearances and streams, outside the films total ──
@@ -217,7 +221,7 @@ const writings = (data.writings?.items ?? []).filter((w) => {
   return true;
 });
 
-writeFileSync(join(DIR, "press.json"), JSON.stringify({
+writeFileSync(join(DIR, "press.json"), pub({
   views: pressViews,
   own: pressOwn,
   amplified: pressViews - pressOwn,
@@ -227,14 +231,14 @@ writeFileSync(join(DIR, "press.json"), JSON.stringify({
   writings: writings
     .slice()
     .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? ""))),
-}, null, 2) + "\n");
+}));
 console.log(`press and live: ${pressViews.toLocaleString()} views (${pressOwn.toLocaleString()} own channels + ${(pressViews - pressOwn).toLocaleString()} amplified) across ${press.tiles.length} tiles`);
 console.log(`writings: ${writings.length}`);
 
-writeFileSync(join(DIR, "totals.json"), JSON.stringify({
+writeFileSync(join(DIR, "totals.json"), pub({
   asOf: data.asOf, since: data.since ?? null, posts: data.posts.length + (data.offX ?? []).length, films: manifest.length,
-  views: all, viewsOwn: ours, viewsPartner: all - ours, press: pressViews, topline: data.topline ?? null, brands: data.brands ?? [],
-}, null, 2) + "\n");
+  views: all, viewsOwn: ours, viewsPartner: all - ours, topline: data.topline ?? null, brands: data.brands ?? [],
+}));
 
 console.log(`\n${pulled} fetched, ${cached} cached, ${failed} failed → ${manifest.length} films`);
 console.log(`${all.toLocaleString()} views (${ours.toLocaleString()} ours + ${(all - ours).toLocaleString()} partner) as of ${data.asOf}`);

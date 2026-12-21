@@ -573,7 +573,7 @@
 <script src="glitch.js" defer></script>
 <script src="frame.js" defer></script>
 <script>
-/* ── the wall — the films, from media/posts.json · npm run posts ── */
+/* ── the wall — the films, from media/manifest.json, npm run posts ── */
 (async () => {
   const reel = document.getElementById("reel");
   let films = [];
@@ -583,7 +583,7 @@
   } catch (e) { /* file:// — fall through to the empty state */ }
 
   if (!films.length) {
-    reel.innerHTML = '<div class="empty">the wall fills from site/media/ / run npm run posts</div>';
+    reel.innerHTML = '<div class="empty">The films did not load. Reload the page to try again.</div>';
     document.getElementById("films").querySelector(".head").style.display = "none";
     return;
   }
