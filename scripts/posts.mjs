@@ -134,6 +134,16 @@ while (byDate.length) {
   if (i < 0) i = byDate.findIndex((t) => t.client !== recent.at(-1));
   manifest.push(byDate.splice(Math.max(i, 0), 1)[0]);
 }
+
+/* The wall and the case rows show every film whole (2026-12-21), so each one
+   carries its own width over height, read off the file. */
+const ratioOf = (file) => {
+  try {
+    const [w, h] = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", file]).toString().trim().split(",").map(Number);
+    return w && h ? Number((w / h).toFixed(4)) : undefined;
+  } catch { return undefined; }
+};
+for (const t of manifest) t.ratio = ratioOf(join(DIR, t.src));
 writeFileSync(join(DIR, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 
 const off = (data.offX ?? []).reduce((s, o) => s + (o.views || 0), 0);
@@ -154,7 +164,7 @@ for (const [position, groups] of Object.entries(cases)) {
       const ok = existsSync(join(DIR, i.poster));
       if (!ok) console.log(`  ! ${position}: missing ${i.poster}`);
       return ok;
-    }),
+    }).map((i) => ({ ...i, ratio: ratioOf(join(DIR, i.src ?? i.poster)) })),
     // links out of the case: the account and the site, where the full set lives
     links: (g.links ?? []).filter((l) => l.href && l.label),
   }));
@@ -171,10 +181,10 @@ writeFileSync(join(DIR, "product.json"), JSON.stringify({
   views: productSrc.items.reduce((s, i) => s + (i.views || 0), 0),
   items: productSrc.items.map((i) => {
     const stem = `${productDir(i.position)}/product-${i.id.slice(-6)}`;
+    const src = existsSync(join(DIR, `${stem}.mp4`)) ? `${stem}.mp4` : undefined;
     return {
       position: i.position, label: i.label, href: i.url, views: i.views,
-      poster: `${stem}.jpg`,
-      src: existsSync(join(DIR, `${stem}.mp4`)) ? `${stem}.mp4` : undefined,
+      poster: `${stem}.jpg`, src, ratio: ratioOf(join(DIR, src ?? `${stem}.jpg`)),
     };
   }),
 }, null, 2) + "\n");

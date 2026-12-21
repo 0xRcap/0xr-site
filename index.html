@@ -40,9 +40,8 @@
      The canvas owns the bottom band. On a short phone it takes less, so
      the headline always has room above it. */
   .hero {
-    position: relative; min-height: 100svh; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding-bottom: calc(var(--terrain) + clamp(1.5rem, 6vh, 4rem));
+    position: relative; overflow: hidden;
+    padding-top: clamp(6.2rem, 13vh, 8rem); padding-bottom: calc(var(--terrain) + clamp(1.4rem, 3.4vw, 3rem));
   }
   .hero .wrap { position: relative; z-index: 2; }
   .hello {
@@ -72,7 +71,7 @@
   .why a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
   .why b { font-weight: 600; color: var(--ink); }
   .why a:hover, .why a:focus-visible { border-bottom-color: var(--ink); }
-  .why > p:not(.creed):not(.label) {
+  .why > p:not(.creed):not(.label), .bio p {
     font-size: var(--t-small); line-height: 1.55; color: var(--ink-soft);
     margin: 0 0 1rem; max-width: 34rem;
   }
@@ -97,25 +96,25 @@
        clear of the new-film card that opens bottom right. */
     .stage [data-crew="rodrigo"] { left: 50%; }
 
-  :root { --terrain: 44vh; }
-  @media (max-height: 760px), (max-width: 700px) { :root { --terrain: 34vh; } }
+  /* his figure's own height plus a little air: 50 sprite rows at the scale
+     the stage picks (3 on a phone, up to 6 on a desktop) */
+  :root { --terrain: clamp(170px, 22vw, 330px); }
 
   /* ── the films: every clip, with the number it earned ── */
   .films { background: var(--paper); }
   /* padding-block only: the shorthand zeroed the horizontal padding that
      .wrap sets, and `.films .head` outranks `.wrap` on specificity, so the
      whole band sat flush to the screen edge on a phone */
-  .films .head { padding-block: var(--band) 2.4rem; }
+  .films .head { padding-block: clamp(1.4rem, 3vw, 2.2rem) 1.3rem; }
   .films-title { margin: 0; }
 
   /* the wall. auto-fill decides the columns, so there is no breakpoint. */
   .reel {
-    display: grid; gap: 4px; padding: 4px 0 0; background: var(--ink);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0; background: var(--ink);
     position: relative; z-index: 2;
   }
   .reel .tile {
-    position: relative; margin: 0; width: 100%; aspect-ratio: 16 / 9;
+    position: relative; margin: 0; flex: none; aspect-ratio: var(--r, 16 / 9);
     overflow: hidden; background: var(--ink); display: block;
   }
   /* display: block above outranks the user agent's [hidden] { display: none },
@@ -178,8 +177,8 @@
   .entry { border-top: 1px solid var(--rule); }
   .entry:last-of-type { border-bottom: 1px solid var(--rule); }
   .entry > summary {
-    display: grid; grid-template-columns: 1fr auto; gap: 0 1.2rem;
-    align-items: baseline; padding: clamp(1.4rem, 4vw, 2.1rem) 0;
+    display: grid; grid-template-columns: 1fr 13rem 14rem; gap: 0 1.2rem;
+    align-items: baseline; padding: clamp(1.1rem, 2.4vw, 1.6rem) 0;
     cursor: pointer; list-style: none; min-height: var(--tap);
   }
   .entry > summary::-webkit-details-marker { display: none; }
@@ -193,7 +192,8 @@
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--tone);
     margin-top: 0.5rem;
   }
-  .entry .when {
+  .entry .when { text-align: right; }
+  .entry .what, .entry .when {
     font-family: var(--mono); font-size: var(--t-micro); letter-spacing: 0.1em;
     text-transform: uppercase; color: var(--tone); white-space: nowrap;
   }
@@ -206,14 +206,15 @@
   }
   .entry[open] .when::after { transform: rotate(-135deg); }
   .entry > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  @media (max-width: 620px) {
+  @media (max-width: 959px) {
     .entry > summary { grid-template-columns: 1fr auto; }
+    .entry .what { grid-column: 1 / -1; grid-row: 2; margin-top: 0.35rem; }
     .entry .idx { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .entry .when::after { transition: none; } }
 
-  .entry .body { padding: 0 0 2.4rem; max-width: 40rem; }
-  .entry .body p { margin: 0 0 0.9rem; font-size: var(--t-small); color: var(--ink-soft); }
+  .entry .body { padding: 0 0 2.8rem; }
+  .entry .body p { margin: 0 0 0.9rem; max-width: 40rem; font-size: var(--t-small); line-height: 1.55; color: var(--ink-soft); }
   .entry .body p a {
     color: inherit; text-decoration: underline; text-decoration-thickness: 1px;
     text-underline-offset: 2px; text-decoration-color: var(--tone);
@@ -241,9 +242,6 @@
               line-height: 1.26; font-size: clamp(1.1rem, 3vw, 1.5rem); color: var(--ink); text-decoration: none; }
   .brands a:hover { text-decoration: underline; }
 
-  .cases-head { margin-bottom: clamp(1.4rem, 4vw, 2rem); }
-  .cases-head .lead { font-size: var(--t-small); line-height: 1.55; color: var(--ink-soft);
-                      max-width: 34rem; margin: 0; }
   /* ── what we did, at the foot of each case: the services, named the way
      the offer names them. Only what that case actually shipped. ── */
   .did { margin: clamp(1.8rem, 5vw, 2.6rem) 0 0; padding-top: 0.9rem;
@@ -269,11 +267,8 @@
   .cat .cat-lab { color: var(--ink); border-top: 1px solid var(--rule); padding-top: 0.7rem; }
   .cat + .cat { margin-top: 2rem; }
   .cat .cat-note { font-size: var(--t-small); margin: 0 0 0.9rem; color: var(--ink-soft); }
-  .row {
-    display: grid; gap: 0.6rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
-  }
-  .row > * { display: block; text-decoration: none; color: var(--ink); }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.1rem 10px; }
+  .surfaces .row > *, .cases .row > * { display: block; flex: none; width: min(100%, 300px); text-decoration: none; color: var(--ink); }
 
   .cat-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0; }
   .cat-links a {
@@ -307,19 +302,13 @@
   .with { margin: 0 0 clamp(1.8rem, 5vw, 2.6rem); }
   .with-lab { margin: 0 0 0.6rem; font-family: var(--mono); font-size: var(--t-micro);
               letter-spacing: 0.16em; text-transform: uppercase; color: var(--tone); }
-  .with-names { margin: 0; max-width: 44rem; font-family: var(--display);
+  .with-names { margin: 0; max-width: 60rem; font-family: var(--display);
                 font-size: clamp(1.2rem, 3vw, 1.7rem); line-height: 1.35; color: var(--ink);
                 text-wrap: pretty; }
-  /* ── what he did on each brand: three tags, lit where he did it ── */
-  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: clamp(1.8rem, 5vw, 2.6rem) 0 0;
-          padding-top: 0.9rem; border-top: 1px solid var(--rule); }
-  .tags span { font-family: var(--mono); font-size: var(--t-micro); letter-spacing: 0.16em;
-               text-transform: uppercase; color: var(--tone); opacity: 0.4;
-               border: 1px solid currentColor; border-radius: 999px; padding: 0.3rem 0.7rem; }
-  .tags .on { color: var(--ink); opacity: 1; }
 
-  .writes { list-style: none; margin: clamp(1.4rem, 4vw, 2rem) 0 0; padding: 0;
-            display: grid; gap: clamp(2rem, 6vw, 3rem); max-width: 46rem; }
+  .writes { list-style: none; margin: 0; padding: 0;
+            display: grid; gap: clamp(1.8rem, 4vw, 2.4rem) 1.6rem;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
   .writes a { display: block; text-decoration: none; color: var(--ink); }
   .writes img { display: block; width: 100%; aspect-ratio: 5 / 2; object-fit: cover; border-radius: 2px; }
   .writes .t { display: block; margin-top: 0.9rem; font-family: var(--display);
@@ -331,7 +320,7 @@
   /* ── one page since 2026-12-21: films, brands, who, writing, each a stop on the bar ── */
   .sec { padding-block: var(--band) 0; scroll-margin-top: 1rem; }
   .films { scroll-margin-top: 1rem; }
-  .sec > .films-title { margin: 0 0 2.4rem; }
+  .sec > .films-title { margin: 0 0 1.5rem; }
   .sec .why { padding-block: 0; }
   .sec .why + .why { padding-top: clamp(2.6rem, 7vw, 4rem); }
   .founded { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1.2rem; max-width: 34rem; }
@@ -341,6 +330,12 @@
   .founded li > b a { border-bottom: 0; }
   .founded li > b a:hover, .founded li > b a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   #writing { padding-bottom: var(--band); }
+  .why.bio { max-width: none; }
+  .why.bio .founded { margin-top: 1.6rem; }
+  @media (min-width: 860px) {
+    .why.bio { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 6vw, 5rem); }
+    .why.bio .founded { margin-top: 0; }
+  }
 </style>
 </head>
 <body>
@@ -381,10 +376,6 @@
 
     <section class="sec wrap" id="brands" aria-label="Brands">
       <h2 class="films-title">Brands.</h2>
-      <div class="cases-head" data-reveal>
-        <p class="lead">What I&rsquo;ve done for each brand I&rsquo;ve worked&nbsp;with.</p>
-      </div>
-
       <div class="with" data-reveal>
         <p class="with-lab">Worked or collabed with</p>
         <p class="with-names">Umia, Pursuit, CardChase, All&eacute; Studios, Noirfonce, Sail, Fungi, Arbitrum, Base, Safe, Morpho, Gauntlet, Fluid, Cambrian, Turtle, Definitive, bond.credit, 11AM</p>
@@ -392,6 +383,7 @@
       <details class="entry" id="umia">
         <summary data-scramble-host>
           <div><h2 data-scramble="hover" data-delay="0">Umia</h2></div>
+          <span class="what">brand / media / gtm</span>
           <span class="when">Nov 2026 &ndash; now</span>
         </summary>
         <div class="body">
@@ -402,12 +394,12 @@
           that launch on it, CardChase and Pursuit among them. Umia&rsquo;s own
           films include the one for its new site, app and brand&nbsp;direction.</p>
           <div class="cases" data-cases="umia"></div>
-          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span class="on">gtm</span></p>
         </div>
       </details>
       <details class="entry" id="pursuit">
         <summary data-scramble-host>
           <div><h2 data-scramble="hover" data-delay="0">Pursuit</h2></div>
+          <span class="what">brand / media</span>
           <span class="when">Nov 2026 &ndash; now</span>
         </summary>
         <div class="body">
@@ -419,12 +411,12 @@
           the films: its launch on Umia, its new CMO on its own account, and a
           film cut from a call with its&nbsp;co-founder.</p>
           <div class="cases" data-cases="pursuit"></div>
-          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span>gtm</span></p>
         </div>
       </details>
       <details class="entry" id="noirfonce">
         <summary data-scramble-host>
           <div><h2 data-scramble="hover" data-delay="0">Noirfonce</h2></div>
+          <span class="what">media</span>
           <span class="when">Oct 2026</span>
         </summary>
         <div class="body">
@@ -438,12 +430,12 @@
           a mask, and the shop&rsquo;s name in place of the greeting. It went
           out on their account on 31&nbsp;October.</p>
           <div class="cases" data-cases="noirfonce"></div>
-          <p class="tags" aria-label="What I did here"><span>brand</span><span class="on">media</span><span>gtm</span></p>
         </div>
       </details>
       <details class="entry" id="alle">
         <summary data-scramble-host>
           <div><h2 data-scramble="hover" data-delay="0">All&eacute; Studios</h2></div>
+          <span class="what">brand / media</span>
           <span class="when">Sep 2026 &ndash; now</span>
         </summary>
         <div class="body">
@@ -457,54 +449,55 @@
           Then the shop, rebuilt and launched on 8 November, and the films ran
           on from Vice City to Black Friday and&nbsp;Christmas.</p>
           <div class="cases" data-cases="alle"></div>
-          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span>gtm</span></p>
         </div>
       </details>
       <details class="entry" id="sail">
         <summary data-scramble-host>
           <div><h2 data-scramble="hover" data-delay="0">Sail</h2></div>
+          <span class="what">brand / media / gtm</span>
           <span class="when">Oct 2025 &ndash; Sep 2026</span>
         </summary>
         <div class="body">
-          <p>Rebranded Fungi into Sail and took the yield agent
+          <p>I rebranded Fungi into Sail and took the yield agent
           institutional. It was the first agent to run swaps and bridges
           autonomously and without custody, and it <a href="https://x.com/SaildotMoney/status/2042315862229577747"
           target="_blank" rel="noopener">outperformed the stablecoin yield
           market in Q1&nbsp;2026</a>.</p>
-          <p>The AI films started here, and verified followers and users
+          <p>The films started here, and verified followers and users
           climbed once the films began shipping.</p>
           <p class="impact">$700M in autonomous volume and $1M AUM at Sail, organic,
             across roughly 1,000 Sail users and 56 yield sources integrated.</p>
           <div class="surfaces" data-position="sail"></div>
           <div class="cases" data-cases="sail"></div>
           <div class="brands" id="eco"></div>
-          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span class="on">gtm</span></p>
         </div>
       </details>
       <details class="entry" id="fungi">
         <summary data-scramble-host>
           <div><h2 data-scramble="hover" data-delay="0">Fungi</h2></div>
+          <span class="what">brand / media / gtm</span>
           <span class="when">Dec 2023 &ndash; Oct 2025</span>
         </summary>
         <div class="body">
-          <p>Started as a natural language interface for DeFi, a ChatGPT for onchain finance that took plain English and executed it. The token
+          <p>Fungi started as a natural language interface for DeFi, a ChatGPT for onchain finance that took plain English and executed it. The token
           launched as go-to-market reached $9M market cap on Solana, with a
           Telegram community of around 1,000.</p>
-          <p>Pivoted to the yield agent and launched it with a 24-hour
+          <p>It pivoted to the yield agent and launched it with a 24-hour
           livestream, hitting $50k AUM in the first
           week. I ran every surface it travelled on: brand, film, comms and
           product.</p>
           <div class="cases" data-cases="fungi"></div>
-          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span class="on">gtm</span></p>
         </div>
       </details>
     </section>
 
     <section class="sec wrap" id="who" aria-label="Who">
       <h2 class="films-title">Who.</h2>
-      <div class="why" data-reveal>
+      <div class="why bio" data-reveal>
+        <div>
         <p>Born in Caracas, Venezuela. Based in&nbsp;Madrid.</p>
         <p>Before joining Umia I co-founded three startups, which between them raised from venture capital several times. At each one I owned all of brand, media and go&#8209;to&#8209;market.</p>
+        </div>
         <ul class="founded">
           <li><b><a href="https://sail.money" target="_blank" rel="noopener">Sail</a></b>Agents that manage your money onchain without ever holding it. The first agent to run swaps and bridges on its own, without custody. It moved $700M in autonomous volume in one year, raised more than $1M, and <a href="https://x.com/SaildotMoney/status/2042315862229577747" target="_blank" rel="noopener">outperformed the stablecoin yield market</a>.</li>
           <li><b>Fungi</b>A ChatGPT for onchain finance: plain English in, transactions out. Its token reached a $9M market cap on Solana, and Fungi later became&nbsp;Sail.</li>
@@ -574,6 +567,7 @@
   <script src="nav.js" defer></script>
 <script src="ascii.js" defer></script>
 <script src="player.js"></script>
+<script src="rows.js"></script>
 <script src="scramble.js" defer></script>
 <script src="glitch.js" defer></script>
 <script src="frame.js" defer></script>
@@ -601,79 +595,55 @@
         + `<video data-src="media/${it.src}" autoplay muted loop playsinline preload="none"></video>`
       : `<img src="media/${it.src}" alt="${it.caption || ""}" loading="lazy">`;
     return it.href
-      ? `<figure class="tile"><a href="${it.href}" target="_blank" rel="noopener" aria-label="${it.caption} / open the post">${media}${cap}</a></figure>`
-      : `<figure class="tile">${media}${cap}</figure>`;
+      ? `<figure class="tile" style="--r:${it.ratio || 1.7778}"><a href="${it.href}" target="_blank" rel="noopener" aria-label="${it.caption} / open the post">${media}${cap}</a></figure>`
+      : `<figure class="tile" style="--r:${it.ratio || 1.7778}">${media}${cap}</figure>`;
   }).join("");
 
-  /* ── the wall opens at four rows, at every width ──
-     It used to be six tiles on a phone and the entire wall on desktop.
-     That held only while the wall was twenty tiles, which five columns
-     made exactly four rows; it is a film longer every week and desktop
-     would have grown without limit. So the rule is rows, not a count, and
-     four of them: at twenty films on five columns that is the whole wall
-     and no control, and the button appears on its own as films land.
-
-     The grid is auto-fill, so the column count is a function of the
-     window and not of a breakpoint. Read it off the computed grid rather
-     than guessing it, and recount on resize, or a wall opened narrow and
-     then widened shows three tiles in a row of five.
-
-     Six is the floor. One column at three rows is a stub, and six is also
-     WebKit's simultaneous decoder cap on iOS, which is what set the old
-     phone batch. */
+  /* ── every film whole (2026-12-21) ──
+     The wall was a grid of 16:9 windows, which showed a third of a vertical
+     film. Now rows.js fills each row edge to edge with films at one height
+     and at their own shape. It opens at four rows, and "load more" adds four.
+     Six films is the floor: it is WebKit's simultaneous decoder cap on iOS. */
   const ROWS = 4, FLOOR = 6;
-  const columns = () =>
-    getComputedStyle(reel).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
-  let BATCH = Math.max(FLOOR, columns() * ROWS);
   const tiles = [...reel.querySelectorAll(".tile")];
   const more = document.getElementById("more-films");
-  let shown = 0;
+  let rows = [], shown = 0;
 
-  const reveal = (n) => {
-    const next = tiles.slice(shown, shown + n);
-    for (const t of next) { t.hidden = false; mediaWall.observe(t); }
-    shown += next.length;
-    const left = tiles.length - shown;
-    if (left <= 0) more.hidden = true;
-    else { more.hidden = false; more.textContent = `load ${Math.min(BATCH, left)} more`; }
+  const upTo = (from) => {           /* where the next batch of rows ends */
+    let n = 0, r = 0, end = 0;
+    for (const row of rows) {
+      end += row;
+      if (end <= from) continue;
+      n += row; r++;
+      if (r >= ROWS && n >= FLOOR) break;
+    }
+    return end;
   };
-
-  const showNext = () => reveal(BATCH);
-
-  const showAll = () => {
-    for (const t of tiles) { t.hidden = false; mediaWall.observe(t); }
-    shown = tiles.length;
-    more.hidden = true;
+  const paint = (end) => {
+    tiles.forEach((t, i) => {
+      const was = t.hidden;
+      t.hidden = i >= end;
+      if (!t.hidden && (was || i >= shown)) mediaWall.observe(t);
+    });
+    shown = end;
+    const left = upTo(shown) - shown;
+    more.hidden = shown >= tiles.length;
+    if (!more.hidden) more.textContent = `load ${left} more`;
   };
-
-  if (tiles.length <= BATCH) {
-    showAll();
-  } else {
-    for (const t of tiles) t.hidden = true;
-    showNext();
-    more.addEventListener("click", showNext);
-  }
-
-  /* Widening the window makes a row hold more, so the opening batch is a
-     different number than it was. Recount, and top the wall up to whole
-     rows. Tiles already shown are never taken back: hiding a film someone
-     is looking at to keep the arithmetic tidy is worse than a short row. */
-  let resizeTimer = 0;
+  const layout = () => {
+    rows = fillRows(tiles, reel.getBoundingClientRect().width, 4, innerWidth < 700 ? 240 : Math.min(300, Math.max(210, innerWidth * 0.185)), true);
+    /* a film already out stays out: round what is shown up to whole rows */
+    let end = 0;
+    for (const row of rows) { if (end >= shown) break; end += row; }
+    paint(shown ? end : upTo(0));
+  };
+  layout();
+  more.addEventListener("click", () => paint(upTo(shown)));
+  let width = reel.clientWidth, timer = 0;
   addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      BATCH = Math.max(FLOOR, columns() * ROWS);
-      if (!shown) return;
-      /* Top the wall up TO four rows, never BY another four. Calling
-         showNext here reveals a whole fresh batch on top of what is
-         already out, which at one widening opens the entire wall and
-         takes the button away with it. */
-      if (shown < BATCH) reveal(BATCH - shown);
-      else if (shown >= tiles.length) more.hidden = true;
-      else more.textContent = `load ${Math.min(BATCH, tiles.length - shown)} more`;
-    }, 150);
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (reel.clientWidth !== width) { width = reel.clientWidth; layout(); } }, 120);
   });
-
 })();
 </script>
 
@@ -700,7 +670,7 @@
           ? `<img src="media/${i.poster}" alt="${i.label}" loading="lazy">`
             + `<video data-src="media/${i.src}" autoplay muted loop playsinline preload="none"></video>`
           : `<img src="media/${i.poster}" alt="${i.label}" loading="lazy">`;
-        return `<a class="opens-away" href="${i.href}" target="_blank" rel="noopener">`
+        return `<a class="opens-away" style="--r:${i.ratio || 1.7778}" href="${i.href}" target="_blank" rel="noopener">`
           + `<span class="shot">${shot}</span>`
           + `<span class="tile-t">${i.label}</span></a>`;
       }).join("")
@@ -724,8 +694,8 @@
           : `<span class="shot"><img src="media/${i.poster}" alt="${i.label}" loading="lazy"></span>`;
         const body = shot + `<span class="tile-t">${i.label}</span>`;
         return i.href
-          ? `<a class="opens-away" href="${i.href}" target="_blank" rel="noopener">${body}</a>`
-          : `<span class="zoom opens-here" role="button" tabindex="0" data-full="media/${i.src || i.poster}"`
+          ? `<a class="opens-away" style="--r:${i.ratio || 1.7778}" href="${i.href}" target="_blank" rel="noopener">${body}</a>`
+          : `<span class="zoom opens-here" style="--r:${i.ratio || 1.7778}" role="button" tabindex="0" data-full="media/${i.src || i.poster}"`
             + ` data-kind="${i.src ? "video" : "image"}" data-label="${i.label}">${body}</span>`;
       };
       for (const m of caseMounts) {
@@ -747,6 +717,17 @@
       }
     }
   }
+  /* pictures and films at their own shape, across the full width. A closed
+     <details> has no width, so this also runs when one opens. */
+  const caseRows = [...document.querySelectorAll(".surfaces .row, .cases .row")];
+  const fit = (row) => row.clientWidth && fillRows([...row.children], row.getBoundingClientRect().width, 10, innerWidth < 700 ? 220 : 230, false);
+  const seen = new WeakMap();
+  const ro = new ResizeObserver((es) => es.forEach(({ target: t }) => {
+    if (seen.get(t) === t.clientWidth) return;
+    seen.set(t, t.clientWidth); fit(t);
+  }));
+  caseRows.forEach((r) => ro.observe(r));
+
   /* open a tile that has no link at full size */
   let box = null;
   function close() {
