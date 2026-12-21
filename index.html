@@ -494,7 +494,7 @@
       <h2 class="films-title">Who.</h2>
       <div class="why" data-reveal>
         <p>Born in Caracas, Venezuela. Based in&nbsp;Madrid.</p>
-        <p>Before joining Umia I co-founded three startups, and across the three we raised from venture capital several times. At each one I owned all of brand, media and go&#8209;to&#8209;market.</p>
+        <p>Before joining Umia I co-founded three startups, which between them raised from venture capital several times. At each one I owned all of brand, media and go&#8209;to&#8209;market.</p>
         <ul class="founded">
           <li><b><a href="https://sail.money" target="_blank" rel="noopener">Sail</a></b>Agents that manage your money onchain without ever holding it. The first agent to run swaps and bridges on its own, without custody. It moved $700M in autonomous volume in one year, raised more than $1M, and <a href="https://x.com/SaildotMoney/status/2042315862229577747" target="_blank" rel="noopener">outperformed the stablecoin yield market</a>.</li>
           <li><b>Fungi</b>A ChatGPT for onchain finance: plain English in, transactions out. Its token reached a $9M market cap on Solana, and Fungi later became&nbsp;Sail.</li>
@@ -721,7 +721,7 @@
         const groups = cases[m.dataset.cases];
         if (!groups || !groups.length) { m.remove(); continue; }
         m.innerHTML = groups.map(g =>
-          `<div class="cat" id="${g.cat.toLowerCase().replace(/ .*/, '')}"><span class="cat-lab">${g.cat}</span>`
+          `<div class="cat" id="${m.dataset.cases}-${g.cat.toLowerCase().replace(/ .*/, '')}"><span class="cat-lab">${g.cat}</span>`
           + (g.note ? `<p class="cat-note">${g.note}</p>` : "")
           + `<div class="row">${g.items.map(tile).join("")}</div>`
           + ((g.links && g.links.length)
