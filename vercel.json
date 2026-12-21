@@ -28,53 +28,73 @@
       "permanent": true
     },
     {
+      "source": "/brands",
+      "destination": "/#brands",
+      "permanent": true
+    },
+    {
+      "source": "/brands.html",
+      "destination": "/#brands",
+      "permanent": true
+    },
+    {
       "source": "/work",
-      "destination": "/brands",
+      "destination": "/#brands",
       "permanent": true
     },
     {
       "source": "/work.html",
-      "destination": "/brands",
+      "destination": "/#brands",
       "permanent": true
     },
     {
       "source": "/studio",
-      "destination": "/brands",
+      "destination": "/#brands",
       "permanent": true
     },
     {
       "source": "/studio.html",
-      "destination": "/brands",
+      "destination": "/#brands",
+      "permanent": true
+    },
+    {
+      "source": "/writing",
+      "destination": "/#writing",
+      "permanent": true
+    },
+    {
+      "source": "/writing.html",
+      "destination": "/#writing",
       "permanent": true
     },
     {
       "source": "/who",
-      "destination": "/",
+      "destination": "/#who",
       "permanent": true
     },
     {
       "source": "/who.html",
-      "destination": "/",
+      "destination": "/#who",
       "permanent": true
     },
     {
       "source": "/crew",
-      "destination": "/",
+      "destination": "/#who",
       "permanent": true
     },
     {
       "source": "/crew.html",
-      "destination": "/",
+      "destination": "/#who",
       "permanent": true
     },
     {
       "source": "/more",
-      "destination": "/",
+      "destination": "/#who",
       "permanent": true
     },
     {
       "source": "/more.html",
-      "destination": "/",
+      "destination": "/#who",
       "permanent": true
     }
   ]
