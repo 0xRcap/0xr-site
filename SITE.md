@@ -47,6 +47,16 @@ Add a redirect whenever a page is renamed, because shared links outlive the page
 
 **The refinement round, 2026-12-21** ("the improvements are more on what we have, not adding new things"): no new sections, features or films. `rows.js` sets films and case pictures in rows of one height at their own shape, so nothing is cropped; `npm run posts` writes each file's `ratio`. The hero is as tall as what it holds, so the wall starts on the first screen. What he did on a brand sits on its closed row, and only what he did. Small type and the grey (`--tone`) went up to stay readable. Under 560px the bar shows only "Rodrigo", because the full name ran over the links.
 
+**The final audit, 2026-12-21.** FRANK rewrote the copy (`frank/projects/rdrygo-site/2026-12-21-copy-audit.md`) and STEVE tested the page (`steve/audits/2026-12-21-rdrygo-site.md`). What holds from it:
+- **Brands says what he did and the numbers, Who says what each company was.** $700M sits in both because he asked for it in Who. A film carries one title everywhere, on the wall and in its brand.
+- **What deploys is public.** `media/posts.json` (view counts, working notes) is in `.vercelignore`, and `posts.mjs` strips those keys from the files the page reads. The GitHub repo itself is public too.
+- **Decoding text keeps plain spaces** (`scramble.js`). Hard spaces made a line 800px wide on a phone and threw "writing" back into Who.
+- **The bar links are plain hashes** (`#films`), so an address with a query does not reload the page.
+- **The full-size viewer sits at z 63**, over the glitch and under the player. Escape closes it and returns to the picture.
+- **A press beside the player only closes the player**, and MENU on the track list closes it too.
+- **Less motion** means no film plays; the stills stay.
+- Open, his call: the glitch starts covering text after 8 still seconds and has most of it by 22. STEVE suggests 30 seconds before it starts (`glitch.js`, `QUIET`).
+
 **The films wall runs newest first, never by views** (his ruling, 2026-12-03). Since 2026-12-21 no brand runs together: `scripts/posts.mjs` takes, for each slot, the newest film whose brand differs from the two before it. No view counts show on the tiles or in the press list (his ruling, 2026-12-21); the numbers stay in `posts.json`. Every tile carries a date, Instagram ones included (`date` on each `offX` entry).
 
 **Quote views count on the tile** (his ask, 2026-12-03): a quote of a clip adds its views to that clip, except quotes from his own account (0xRcap, now rdrygooo) and from the post's own publisher.

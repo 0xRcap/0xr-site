@@ -139,6 +139,9 @@ h2 { font-size: var(--t-h2); line-height: 1.2; margin-bottom: 1.2rem; }
   .bar .sur { display: none; }
   .bar nav a, .bar nav button { padding-inline: clamp(0.24rem, 1.9vw, 0.6rem); }
 }
+@media (min-width: 375px) {
+  .bar nav a, .bar nav button { min-width: var(--tap); justify-content: center; }
+}
 @media (max-width: 345px) {
   .bar .name { font-size: 1.05rem; }
   .bar nav a, .bar nav button { font-size: 0.72rem; }
@@ -235,6 +238,8 @@ a:hover > .tile-t { color: var(--ink); }
 :where(a, summary, [role="button"]):focus-visible {
   outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px;
 }
+/* on the black bar and the footer an ink ring cannot be seen */
+.bar a:focus-visible, .foot a:focus-visible { outline: 2px solid var(--card-ink); outline-offset: -4px; border-radius: 99px; }
 
 /* the big statement: display type set between body copy, held apart by
    space rather than rules. One size everywhere it appears. */
@@ -401,6 +406,10 @@ canvas.organism.residue { z-index: 60; }
   position: relative; font-family: var(--mono); font-size: var(--t-micro); letter-spacing: 0.06em;
   color: var(--ink); background: var(--paper); border: 1.5px solid var(--edge);
   padding: 0.25em 0.55em; text-decoration: none; white-space: nowrap; text-transform: none;
+}
+/* on a phone the row is nearly as wide as the page: centred on him, it all fits */
+@media (max-width: 559px) {
+  .crew-tags, .crew-frame.end .crew-tags { left: 50%; right: auto; width: max-content; transform: translateX(-50%); bottom: calc(100% + 8px); padding-bottom: 0; }
 }
 .crew-tags .kind { background: var(--edge); }
 .crew-tags a::before { content: ""; position: absolute; inset: -12px -3px; }   /* a 44px tap, drawn small */

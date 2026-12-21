@@ -77,7 +77,7 @@
     const paint = () => {
       let html = "", done = 0;
       for (const q of queue) {
-        const ch = q.to === " " ? "&nbsp;" : esc(q.to);
+        const ch = esc(q.to);   /* a plain space, so the line wraps while it decodes: a hard one made it 800px wide on a phone */
         if (frame >= q.end) { done++; html += ch; }
         else if (frame >= q.start) {
           if (!q.char || Math.random() < 0.3) q.char = GLYPHS[(Math.random() * GLYPHS.length) | 0];

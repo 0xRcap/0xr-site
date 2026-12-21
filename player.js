@@ -24,6 +24,8 @@
            mediaWall.reobserve(tileElement)   // after it becomes visible again
    The video inside carries its source on data-src, never on src. */
 window.mediaWall = (() => {
+  /* asked for less motion: the still under every film stays */
+  const STILL = matchMedia("(prefers-reduced-motion: reduce)");
   const WEBKIT = /safari/i.test(navigator.userAgent)
     && !/chrome|chromium|android|edg/i.test(navigator.userAgent);
 
@@ -59,7 +61,7 @@ window.mediaWall = (() => {
   };
 
   function mount(v) {
-    if (v.dataset.mounted || !v.dataset.src) return false;
+    if (v.dataset.mounted || !v.dataset.src || STILL.matches) return false;
     if (live.size >= cap) { pending.add(v); return false; }
     v.dataset.mounted = "1";
     live.add(v);

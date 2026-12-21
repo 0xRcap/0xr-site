@@ -159,8 +159,9 @@
      Twenty muted loops with no client, campaign or number is not a wall. */
   @media (hover: none) {
     .reel .tile a::after { opacity: 1; transform: none; }
-    .reel .tile figcaption { opacity: 1; }
+    .reel .tile figcaption { opacity: 1; padding: 1.6rem 0.5rem 0.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.82) 60%); }
   }
+  .reel .tile a:focus-visible { outline: 3px solid #fff; outline-offset: -5px; z-index: 3; }
   @media (prefers-reduced-motion: reduce) {
     .reel .tile img, .reel .tile video { transition: none; }
     .reel .tile:hover img, .reel .tile:hover video { transform: none; }
@@ -285,11 +286,12 @@
 
   /* ── media with nowhere to go opens full size in place ── */
   .lightbox {
-    position: fixed; inset: 0; z-index: 50; display: flex;
+    position: fixed; inset: 0; z-index: 63; display: flex;   /* over the glitch (60 to 62), under the player (64) */
     align-items: center; justify-content: center;
     background: rgba(14, 13, 11, 0.94); padding: 3vmin;
     cursor: zoom-out; opacity: 0; transition: opacity 0.2s;
   }
+  .lightbox:focus { outline: none; }
   .lightbox.on { opacity: 1; }
   .lightbox img, .lightbox video { max-width: 100%; max-height: 100%; object-fit: contain; }
   .lightbox .cap {
@@ -319,8 +321,9 @@
   .writes a:hover .t, .writes a:focus-visible .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
   /* ── one page since 2026-12-21: films, brands, who, writing, each a stop on the bar ── */
-  .sec { padding-block: var(--band) 0; scroll-margin-top: 1rem; }
-  .films { scroll-margin-top: 1rem; }
+  /* the margins hold each heading clear of the bar when it lands */
+  .sec { padding-block: var(--band) 0; scroll-margin-top: 2.4rem; }
+  .films { scroll-margin-top: 4rem; }
   .sec > .films-title { margin: 0 0 1.5rem; }
   .sec .why { padding-block: 0; }
   .sec .why + .why { padding-top: clamp(2.6rem, 7vw, 4rem); }
@@ -345,10 +348,10 @@
 <div class="bar" id="bar">
       <a class="name" href="/" aria-label="Rodrigo Rivas Yassin">Rodrigo<span class="sur">&nbsp;Rivas Yassin</span></a>
       <nav>
-        <a href="/#films">films</a>
-        <a href="/#brands">brands</a>
-        <a href="/#who">who</a>
-        <a href="/#writing">writing</a>
+        <a href="#films">films</a>
+        <a href="#brands">brands</a>
+        <a href="#who">who</a>
+        <a href="#writing">writing</a>
       </nav>
     </div>
 
@@ -631,7 +634,12 @@
     paint(shown ? end : upTo(0));
   };
   layout();
-  more.addEventListener("click", () => paint(upTo(shown)));
+  dispatchEvent(new Event("wall"));   /* a deep link lands again now the wall has its height */
+  more.addEventListener("click", (e) => {
+    const next = tiles[shown];
+    paint(upTo(shown));
+    if (e.detail === 0) next?.querySelector("a")?.focus();   /* from the keyboard: on to the first new film */
+  });
   let width = reel.clientWidth, timer = 0;
   addEventListener("resize", () => {
     clearTimeout(timer);
@@ -722,9 +730,12 @@
   caseRows.forEach((r) => ro.observe(r));
 
   /* open a tile that has no link at full size */
-  let box = null;
+  let box = null, from = null;
+  const behind = document.querySelectorAll("main, .bar, .foot");   /* out of reach of Tab while a picture is open */
   function close() {
     if (!box) return;
+    behind.forEach((el) => { el.inert = false; });
+    if (from) from.focus({ preventScroll: true });
     box.classList.remove("on");
     const gone = box;
     box = null;
@@ -735,6 +746,10 @@
     const kind = el.dataset.kind, full = el.dataset.full;
     box = document.createElement("div");
     box.className = "lightbox";
+    box.tabIndex = -1;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", el.dataset.label);
+    from = el;
     box.innerHTML = (kind === "video"
         ? `<video src="${full}" autoplay muted loop playsinline controls></video>`
         : `<img src="${full}" alt="${el.dataset.label}">`)
@@ -742,14 +757,20 @@
     document.body.appendChild(box);
     void box.offsetWidth;
     box.classList.add("on");
-    box.addEventListener("click", close);
+    box.addEventListener("click", (e) => {   /* pause and the timeline are for using, everywhere else closes */
+      const v = e.target.closest("video");
+      if (!v || e.clientY < v.getBoundingClientRect().bottom - 80) close();
+    });
+    behind.forEach((b) => { b.inert = true; });
+    box.focus({ preventScroll: true });
   }
   document.addEventListener("click", e => {
     const t = e.target.closest(".zoom");
     if (t) open(t);
   });
+  /* caught on the way down: a film's own controls keep Escape to themselves */
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); }, true);
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") return close();
     if (e.key !== "Enter" && e.key !== " ") return;
     const t = document.activeElement && document.activeElement.closest(".zoom");
     if (t) { e.preventDefault(); open(t); }
@@ -799,7 +820,8 @@
     let moved = false;
     addEventListener("wheel", () => { moved = true; }, { once: true, passive: true });
     addEventListener("touchmove", () => { moved = true; }, { once: true, passive: true });
-    addEventListener("load", () => { if (!moved) openHash(); }, { once: true });
+    addEventListener("keydown", () => { moved = true; }, { once: true });
+    for (const ready of ["load", "wall"]) addEventListener(ready, () => { if (!moved) openHash(); }, { once: true });
   }
 })();
 </script>
@@ -811,7 +833,7 @@
   const month = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
   try {
     const r = await fetch("media/press.json", { cache: "no-store" });
-    if (!r.ok) return;
+    if (!r.ok) throw r.status;
     const p = await r.json();
     const items = [...(p.writings || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
     document.getElementById("write-list").innerHTML = items.map((w) =>
@@ -819,7 +841,9 @@
       + (w.cover ? `<img src="media/${esc(w.cover)}" alt="" loading="lazy">` : "")
       + `<span class="t">${esc(w.title)}</span>`
       + `<span class="m">${esc([w.outlet, w.date && month(w.date)].filter(Boolean).join(" / "))}</span></a></li>`).join("");
-  } catch (e) { /* file:// leaves the list empty */ }
+  } catch (e) {
+    document.getElementById("write-list").innerHTML = '<li class="m">The articles did not load. Reload the page to try again.</li>';
+  }
 })();
 </script>
 <script src="music.js" defer></script>
