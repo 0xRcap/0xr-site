@@ -1,6 +1,6 @@
 {
   "asOf": "2026-09-23",
-  "note": "views are the public X view count, recorded by hand, plus the offX entries, which are plays on platforms other than X and are read from each account's own page. asOf stamps the X counts only; every offX entry carries the date its own figure was read. quoteOf marks a post that quotes one of our clips: its views count toward the total and are credited on the tile, but it gets no tile of its own. Our own accounts (SaildotMoney, 0xRcap, now rdrygooo) and a post's own publisher are deliberately not counted as amplification. The Base launch trio (Sep 2026) carries X's rounded public display figures (2.1K / 5.3K / 1.2K); every other count here is exact. Posts carrying a read field were counted on that date instead of asOf (the Umia launches and their quotes, 2026-12-03). The wall is ordered newest first, never by views (his ruling, 2026-12-03).",
+  "note": "views are the public X view count, recorded by hand, plus the offX entries, which are plays on platforms other than X and are read from each account's own page. asOf stamps the X counts only; every offX entry carries the date its own figure was read. quoteOf marks a post that quotes one of our clips: its views count toward the total and are credited on the tile, but it gets no tile of its own. Our own accounts (SaildotMoney, 0xRcap, now rdrygooo) and a post's own publisher are deliberately not counted as amplification. The Base launch trio (Sep 2026) carries X's rounded public display figures (2.1K / 5.3K / 1.2K); every other count here is exact. Posts carrying a read field were counted on that date instead of asOf (the Umia and Pursuit films; the quotes of the four 3 December posts keep their 3 December read). The wall is ordered newest first, never by views (his ruling, 2026-12-03).",
   "posts": [
     {
       "id": "2074188329164181806",
@@ -531,9 +531,9 @@
       "account": "umia_finance",
       "client": "Umia",
       "campaign": "CardChase launch",
-      "views": 10431,
+      "views": 10694,
       "quoteOf": null,
-      "read": "2026-12-03"
+      "read": "2026-12-21"
     },
     {
       "id": "2122407285762773318",
@@ -650,9 +650,9 @@
       "account": "umia_finance",
       "client": "Umia",
       "campaign": "Pursuit launch",
-      "views": 12411,
+      "views": 12628,
       "quoteOf": null,
-      "read": "2026-12-03"
+      "read": "2026-12-21"
     },
     {
       "id": "2123138700926431401",
@@ -802,9 +802,9 @@
       "account": "umia_finance",
       "client": "Umia",
       "campaign": "A new way",
-      "views": 8474,
+      "views": 9203,
       "quoteOf": null,
-      "read": "2026-12-03"
+      "read": "2026-12-21"
     },
     {
       "id": "2127843742782816694",
@@ -855,9 +855,173 @@
       "account": "umia_finance",
       "client": "Umia",
       "campaign": "Frontier founder season",
-      "views": 1810,
+      "views": 2159,
       "quoteOf": null,
-      "read": "2026-12-03"
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2128184353096192486",
+      "account": "pursuitsportsgg",
+      "client": "Pursuit",
+      "campaign": "New signing",
+      "views": 15866,
+      "quoteOf": null,
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2128185837590601958",
+      "account": "SandyPlashkes",
+      "client": "Pursuit",
+      "campaign": "New signing",
+      "views": 11414,
+      "quoteOf": "2128184353096192486",
+      "kind": "amplifier",
+      "url": "https://x.com/SandyPlashkes/status/2128185837590601958",
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2128184787529847093",
+      "account": "adotjdott",
+      "client": "Pursuit",
+      "campaign": "New signing",
+      "views": 893,
+      "quoteOf": "2128184353096192486",
+      "kind": "amplifier",
+      "url": "https://x.com/adotjdott/status/2128184787529847093",
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2128192037526904851",
+      "account": "umia_finance",
+      "client": "Pursuit",
+      "campaign": "New signing",
+      "views": 1847,
+      "quoteOf": "2128184353096192486",
+      "kind": "amplifier",
+      "url": "https://x.com/umia_finance/status/2128192037526904851",
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2128186969964630467",
+      "account": "nftboi_",
+      "client": "Pursuit",
+      "campaign": "New signing",
+      "views": 2209,
+      "quoteOf": "2128184353096192486",
+      "kind": "amplifier",
+      "url": "https://x.com/nftboi_/status/2128186969964630467",
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2128895967634084258",
+      "account": "umia_finance",
+      "client": "Umia",
+      "campaign": "Post-quantum gm",
+      "views": 2307,
+      "quoteOf": null,
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2128899705882951825",
+      "account": "merklefruit",
+      "client": "Umia",
+      "campaign": "Post-quantum gm",
+      "views": 292,
+      "quoteOf": "2128895967634084258",
+      "kind": "amplifier",
+      "url": "https://x.com/merklefruit/status/2128899705882951825",
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2130383356370002252",
+      "account": "umia_finance",
+      "client": "Umia",
+      "campaign": "Frontier pack",
+      "views": 2172,
+      "quoteOf": null,
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2131085777127846044",
+      "account": "umia_finance",
+      "client": "Umia",
+      "campaign": "Agent speed",
+      "views": 4025,
+      "quoteOf": null,
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2133275789810422241",
+      "account": "umia_finance",
+      "client": "Umia",
+      "campaign": "New site and app",
+      "views": 2950,
+      "quoteOf": null,
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2133597181420482738",
+      "account": "umia_finance",
+      "client": "Umia",
+      "campaign": "Pursuit film",
+      "views": 4994,
+      "quoteOf": null,
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2133598104528298457",
+      "account": "nftboi_",
+      "client": "Umia",
+      "campaign": "Pursuit film",
+      "views": 2300,
+      "quoteOf": "2133597181420482738",
+      "kind": "amplifier",
+      "url": "https://x.com/nftboi_/status/2133598104528298457",
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2133613545485205630",
+      "account": "SandyPlashkes",
+      "client": "Umia",
+      "campaign": "Pursuit film",
+      "views": 829,
+      "quoteOf": "2133597181420482738",
+      "kind": "amplifier",
+      "url": "https://x.com/SandyPlashkes/status/2133613545485205630",
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2133597995149250839",
+      "account": "pursuitsportsgg",
+      "client": "Umia",
+      "campaign": "Pursuit film",
+      "views": 541,
+      "quoteOf": "2133597181420482738",
+      "kind": "amplifier",
+      "url": "https://x.com/pursuitsportsgg/status/2133597995149250839",
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2133644758841172208",
+      "account": "adotjdott",
+      "client": "Umia",
+      "campaign": "Pursuit film",
+      "views": 720,
+      "quoteOf": "2133597181420482738",
+      "kind": "amplifier",
+      "url": "https://x.com/adotjdott/status/2133644758841172208",
+      "read": "2026-12-21"
+    },
+    {
+      "id": "2133598302683996642",
+      "account": "iampamungkaski",
+      "client": "Umia",
+      "campaign": "Pursuit film",
+      "views": 281,
+      "quoteOf": "2133597181420482738",
+      "kind": "amplifier",
+      "url": "https://x.com/iampamungkaski/status/2133598302683996642",
+      "read": "2026-12-21"
     }
   ],
   "offX": [
@@ -980,10 +1144,10 @@
       "account": "alle.studios",
       "client": "Alle Studios",
       "campaign": "Black Friday",
-      "views": 116000,
+      "views": 175000,
       "asset": "black-friday-player-selected.mp4",
       "date": "2026-11-27",
-      "note": "Play count read from the account's own reels grid, 2026-12-03 (shown rounded as 116K). Tile cut from yuki/projects/alle-gta-wardrobe/out/film-v13-bf-all.mp4."
+      "note": "Play count read from the account's own reels grid, 2026-12-21 (shown rounded as 175K). Tile cut from yuki/projects/alle-gta-wardrobe/out/film-v13-bf-all.mp4."
     },
     {
       "slug": "alle-thanksgiving",
@@ -991,10 +1155,43 @@
       "account": "alle.studios",
       "client": "Alle Studios",
       "campaign": "Thanksgiving",
-      "views": 49900,
+      "views": 59700,
       "asset": "thanksgiving.mp4",
       "date": "2026-11-27",
-      "note": "Play count read from the account's own reels grid, 2026-12-03 (shown rounded as 49.9K). Tile cut from yuki/projects/alle-thanksgiving-tv/out/black-friday-desk-v3.mp4."
+      "note": "Play count read from the account's own reels grid, 2026-12-21 (shown rounded as 59.7K). Tile cut from yuki/projects/alle-thanksgiving-tv/out/black-friday-desk-v3.mp4."
+    },
+    {
+      "slug": "alle-vice-city",
+      "url": "https://www.instagram.com/reel/DgDi4Yeu3Mn/",
+      "account": "alle.studios",
+      "client": "Alle Studios",
+      "campaign": "Vice City",
+      "views": 43400,
+      "asset": "vice-city.mp4",
+      "date": "2026-11-22",
+      "note": "Play count read from the account's own reels grid, 2026-12-21 (shown rounded as 43.4K). Tile cut from yuki/projects/alle-gta-wardrobe/out/film-v4-no-tee.mp4 (10.0 s, delivered 22 Nov as ALLE-GTA-WARDROBE-NO-TEE)."
+    },
+    {
+      "slug": "alle-cyber-week",
+      "url": "https://www.instagram.com/reel/Dgavc8itStn/",
+      "account": "alle.studios",
+      "client": "Alle Studios",
+      "campaign": "Cyber Week",
+      "views": 697,
+      "asset": "cyber-week.mp4",
+      "date": "2026-12-01",
+      "note": "Play count read from the account's own reels grid, 2026-12-21. Tile cut from yuki/projects/alle-cyber-week-reels/out/alle-cyber-week-wall-v2.mp4 (7.0 s, silent)."
+    },
+    {
+      "slug": "alle-christmas",
+      "url": "https://www.instagram.com/reel/DhJDbQyNHFa/",
+      "account": "alle.studios",
+      "client": "Alle Studios",
+      "campaign": "Christmas",
+      "views": 519,
+      "asset": "christmas.mp4",
+      "date": "2026-12-19",
+      "note": "Play count read from the account's own reels grid, 2026-12-21, two days after posting. Tile cut from projects/alle-christmas-film/edit/cut/alle-christmas-v4-no-morning-4x5.mp4."
     }
   ],
   "verified": "every quote re-checked one by one against its own permalink on 2026-08-18; author and quoted-post confirmed via X syndication",
@@ -1296,7 +1493,7 @@
     "alle": [
       {
         "cat": "Film",
-        "note": "Every film for the capsule so far, made for the label and running on its own account.",
+        "note": "Every film made for the label so far, from the capsule to Christmas, running on its own account.",
         "items": [
           {
             "poster": "alle/mid-90s.jpg",
@@ -1333,6 +1530,36 @@
             "src": "alle/hoodie-season.mp4",
             "label": "HOODIE SEASON",
             "href": "https://www.instagram.com/reel/DeZ9f4LM4ix/"
+          },
+          {
+            "poster": "alle/vice-city.jpg",
+            "src": "alle/vice-city.mp4",
+            "label": "VICE CITY",
+            "href": "https://www.instagram.com/reel/DgDi4Yeu3Mn/"
+          },
+          {
+            "poster": "alle/black-friday-player-selected.jpg",
+            "src": "alle/black-friday-player-selected.mp4",
+            "label": "PLAYER SELECTED",
+            "href": "https://www.instagram.com/reel/DgP__cKNeHv/"
+          },
+          {
+            "poster": "alle/thanksgiving.jpg",
+            "src": "alle/thanksgiving.mp4",
+            "label": "THANKSGIVING",
+            "href": "https://www.instagram.com/reel/DgP_0BZtVBX/"
+          },
+          {
+            "poster": "alle/cyber-week.jpg",
+            "src": "alle/cyber-week.mp4",
+            "label": "CYBER WEEK",
+            "href": "https://www.instagram.com/reel/Dgavc8itStn/"
+          },
+          {
+            "poster": "alle/christmas.jpg",
+            "src": "alle/christmas.mp4",
+            "label": "CHRISTMAS",
+            "href": "https://www.instagram.com/reel/DhJDbQyNHFa/"
           }
         ]
       },
