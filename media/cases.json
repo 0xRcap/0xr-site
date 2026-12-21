@@ -17,7 +17,7 @@
   "alle": [
     {
       "cat": "Film",
-      "note": "Every film for the capsule so far, made for the label and running on its own account.",
+      "note": "Every film made for the label so far, from the capsule to Christmas, running on its own account.",
       "items": [
         {
           "poster": "alle/mid-90s.jpg",
@@ -54,6 +54,36 @@
           "src": "alle/hoodie-season.mp4",
           "label": "HOODIE SEASON",
           "href": "https://www.instagram.com/reel/DeZ9f4LM4ix/"
+        },
+        {
+          "poster": "alle/vice-city.jpg",
+          "src": "alle/vice-city.mp4",
+          "label": "VICE CITY",
+          "href": "https://www.instagram.com/reel/DgDi4Yeu3Mn/"
+        },
+        {
+          "poster": "alle/black-friday-player-selected.jpg",
+          "src": "alle/black-friday-player-selected.mp4",
+          "label": "PLAYER SELECTED",
+          "href": "https://www.instagram.com/reel/DgP__cKNeHv/"
+        },
+        {
+          "poster": "alle/thanksgiving.jpg",
+          "src": "alle/thanksgiving.mp4",
+          "label": "THANKSGIVING",
+          "href": "https://www.instagram.com/reel/DgP_0BZtVBX/"
+        },
+        {
+          "poster": "alle/cyber-week.jpg",
+          "src": "alle/cyber-week.mp4",
+          "label": "CYBER WEEK",
+          "href": "https://www.instagram.com/reel/Dgavc8itStn/"
+        },
+        {
+          "poster": "alle/christmas.jpg",
+          "src": "alle/christmas.mp4",
+          "label": "CHRISTMAS",
+          "href": "https://www.instagram.com/reel/DhJDbQyNHFa/"
         }
       ],
       "links": []

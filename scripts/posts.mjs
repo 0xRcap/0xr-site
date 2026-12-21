@@ -4,6 +4,7 @@
    Posts marked quoteOf are partner reposts: their views count, they get no tile. */
 import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { execFileSync } from "node:child_process";
 
 const DIR = "media";
 const BITRATE = 832000;                       // small enough for a grid tile
@@ -11,6 +12,16 @@ const token = (id) => ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const CLIENTS = { Sail: "sail", Fungi: "fungi", "Alle Studios": "alle" };
 const folder = (client) => CLIENTS[client] ?? slug(client);
+/* X refused its embed endpoint to scripts from December 2026 (HTTP 403). A post
+   whose clip and poster are already in media/ builds from disk instead: the date
+   comes from the post id, the length from ffprobe. A new post needs its final
+   cut encoded into media/<client>/<campaign-slug>-<last6>.mp4 with a .jpg. */
+const dateOf = (id) => new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString().slice(0, 10);
+const lengthOf = (file) => {
+  try {
+    return Math.round(Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString()));
+  } catch { return undefined; }
+};
 
 const data = JSON.parse(readFileSync(join(DIR, "posts.json"), "utf8"));
 /* wall:false keeps a post in the record and in the impressions total but off
@@ -69,6 +80,24 @@ for (const p of tiles) {
     });
     console.log(`  ${a === "cached" ? "·" : "↓"} ${mp4.padEnd(28)} ${String(p.views).padStart(6)} views`);
   } catch (e) {
+    if (existsSync(join(DIR, mp4)) && existsSync(join(DIR, jpg))) {
+      cached++;
+      manifest.push({
+        src: mp4,
+        poster: jpg,
+        href: `https://x.com/${p.account}/status/${p.id}`,
+        caption: `${p.client} / ${p.campaign}`,
+        client: p.client,
+        campaign: p.campaign,
+        views: p.views,
+        date: dateOf(p.id),
+        seconds: lengthOf(join(DIR, mp4)),
+        amplifiedBy: (quotes[p.id] || []).map((q) => q.account),
+        viewsWithQuotes: p.views + (quotes[p.id] || []).reduce((s, q) => s + q.views, 0),
+      });
+      console.log(`  · ${mp4.padEnd(28)} ${String(p.views).padStart(6)} views (from disk)`);
+      continue;
+    }
     failed++;
     console.log(`  ! ${p.id} — ${e.message}`);
   }
@@ -82,7 +111,7 @@ for (const o of data.offX ?? []) {
     manifest.push({
       src: `${dir}/${o.asset}`, poster: poster ? `${dir}/${poster}` : undefined,
       href: o.url, caption: `${o.client} / ${o.campaign}`,
-      client: o.client, campaign: o.campaign, views: o.views,
+      client: o.client, campaign: o.campaign, views: o.views, date: o.date,
       amplifiedBy: [], viewsWithQuotes: o.views,
     });
     console.log(`  · ${dir}/${o.asset}`.padEnd(32) + `${String(o.views).padStart(6)} views`);
@@ -91,7 +120,9 @@ for (const o of data.offX ?? []) {
   }
 }
 
-manifest.sort((a, b) => b.viewsWithQuotes - a.viewsWithQuotes);
+/* Newest first, never by views (his ruling, 2026-12-03). Undated tiles go last;
+   the sort is stable, so a tie keeps the order of posts.json. */
+manifest.sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
 writeFileSync(join(DIR, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 
 const off = (data.offX ?? []).reduce((s, o) => s + (o.views || 0), 0);
