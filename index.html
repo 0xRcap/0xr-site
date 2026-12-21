@@ -3,22 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>0xR / brand + media</title>
+<script>
+/* the old pages are sections now (2026-12-21). vercel.json serves this page at
+   their paths; this puts the address back on / and keeps a deep link's own
+   hash (/work#sail opens Sail), else jumps to the section the page became. */
+(() => {
+  const was = { brands: "brands", work: "brands", studio: "brands", writing: "writing", who: "who", crew: "who", more: "who" };
+  const to = was[location.pathname.replace(/^\/|\.html$|\/$/g, "")];
+  if (to) history.replaceState(null, "", "/" + (location.hash || "#" + to));
+})();
+</script>
+<title>Rodrigo Rivas Yassin / brand + media + gtm</title>
 <meta name="author" content="Rodrigo Rivas Yassin">
-<meta name="description" content="We do brand strategy and generative media production at a fraction of the time/cost of an agency.">
+<meta name="description" content="Narrative dominance ops for founders. I shape your brand, make your media and run the go-to-market so everyone sees your product.">
 <link rel="canonical" href="https://0xr.io/">
 <link rel="icon" href="favicon.png" type="image/png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="0xR">
-<meta property="og:title" content="0xR / brand + media">
-<meta property="og:description" content="We do brand strategy and generative media production at a fraction of the time/cost of an agency.">
+<meta property="og:site_name" content="Rodrigo Rivas Yassin">
+<meta property="og:title" content="Rodrigo Rivas Yassin / brand + media + gtm">
+<meta property="og:description" content="Narrative dominance ops for founders. I shape your brand, make your media and run the go-to-market so everyone sees your product.">
 <meta property="og:url" content="https://0xr.io/">
 <meta property="og:image" content="https://0xr.io/media/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="0xR / brand + media">
-<meta name="twitter:description" content="We do brand strategy and generative media production at a fraction of the time/cost of an agency.">
+<meta name="twitter:title" content="Rodrigo Rivas Yassin / brand + media + gtm">
+<meta name="twitter:description" content="Narrative dominance ops for founders. I shape your brand, make your media and run the go-to-market so everyone sees your product.">
 <meta name="twitter:image" content="https://0xr.io/media/card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,36 +93,9 @@
       position: absolute; bottom: 0; display: block;
       image-rendering: pixelated; transform: translateX(-50%);
     }
-    /* He stands alone on the left; the seven stand together on the right, with
-       real air between, MAGI first: the chief of staff stands at his side
-       (2026-10-22). The group's band (28% to 92%, so 10.67% of the stage
-       between centres) is what sets the scale: seven figures 36 voxels wide stop
-       overlapping when 0.1067 * stage width >= 36 * scale, which is the /338
-       divisor in the script below (it was /282 for six at 12.8%). */
-    .stage [data-crew="rodrigo"] { left: 8%; }
-    .stage [data-crew="magi"]    { left: 28%; }
-    .stage [data-crew="ye"]      { left: 38.67%; }
-    .stage [data-crew="steve"]   { left: 49.33%; }
-    .stage [data-crew="jean"]    { left: 60%; }
-    .stage [data-crew="frank"]   { left: 70.67%; }
-    .stage [data-crew="quent"]   { left: 81.33%; }
-    .stage [data-crew="kim"]     { left: 92%; }
-
-    /* Under 600px there is no room for him as an eighth. At the phone scale of
-       2 the seven need 36*2/0.1067 = 675px of stage for their boxes to stand
-       apart, though the drawn figures are half that wide, and he would take a
-       fifth of the width to say what the who page already says. He drops out
-       and the seven take the full width back, 12% to 88%. */
-    @media (max-width: 599px) {
-      .stage [data-crew="rodrigo"] { display: none; }
-      .stage [data-crew="magi"]    { left: 12%; }
-      .stage [data-crew="ye"]      { left: 24.67%; }
-      .stage [data-crew="steve"]   { left: 37.33%; }
-      .stage [data-crew="jean"]    { left: 50%; }
-      .stage [data-crew="frank"]   { left: 62.67%; }
-      .stage [data-crew="quent"]   { left: 75.33%; }
-      .stage [data-crew="kim"]     { left: 88%; }
-    }
+    /* Only him now (2026-12-21, "now its only me not my agents"), centred,
+       clear of the new-film card that opens bottom right. */
+    .stage [data-crew="rodrigo"] { left: 50%; }
 
   :root { --terrain: 44vh; }
   @media (max-height: 760px), (max-width: 700px) { :root { --terrain: 34vh; } }
@@ -187,16 +170,189 @@
     font-family: var(--mono); font-size: var(--t-small); color: #6b6862;
   }
 
+
+
+  /* ── a position is a disclosure: the name is the handle, the record
+        lives inside it. Native <details> so it works without script and
+        keyboard users get it for free. ── */
+  .entry { border-top: 1px solid var(--rule); }
+  .entry:last-of-type { border-bottom: 1px solid var(--rule); }
+  .entry > summary {
+    display: grid; grid-template-columns: 1fr auto; gap: 0 1.2rem;
+    align-items: baseline; padding: clamp(1.4rem, 4vw, 2.1rem) 0;
+    cursor: pointer; list-style: none; min-height: var(--tap);
+  }
+  .entry > summary::-webkit-details-marker { display: none; }
+  .entry .idx { font-family: var(--mono); font-size: var(--t-mono); color: var(--tone); }
+  .entry h2 {
+    font-size: clamp(2.1rem, 9vw, 4.2rem); line-height: 1.1;
+    letter-spacing: -0.018em; margin: 0;
+  }
+  .entry .role {
+    display: block; font-family: var(--mono); font-size: var(--t-micro);
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--tone);
+    margin-top: 0.5rem;
+  }
+  .entry .when {
+    font-family: var(--mono); font-size: var(--t-micro); letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--tone); white-space: nowrap;
+  }
+  /* the chevron is the only thing that moves, so the state is never in doubt */
+  .entry .when::after {
+    content: ""; display: inline-block; width: 0.5rem; height: 0.5rem;
+    margin-left: 0.7rem; vertical-align: 0.1em;
+    border-right: 1.5px solid var(--tone); border-bottom: 1.5px solid var(--tone);
+    transform: rotate(45deg); transition: transform 0.25s ease;
+  }
+  .entry[open] .when::after { transform: rotate(-135deg); }
+  .entry > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  @media (max-width: 620px) {
+    .entry > summary { grid-template-columns: 1fr auto; }
+    .entry .idx { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .entry .when::after { transition: none; } }
+
+  .entry .body { padding: 0 0 2.4rem; max-width: 40rem; }
+  .entry .body p { margin: 0 0 0.9rem; font-size: var(--t-small); color: var(--ink-soft); }
+  .entry .body p a {
+    color: inherit; text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; text-decoration-color: var(--tone);
+  }
+  .entry .body p a:hover { text-decoration-color: var(--ink); }
+  .impact {
+    font-family: var(--mono); font-size: var(--t-micro); letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink) !important;
+    border-left: 2px solid var(--ink); padding-left: 0.8rem; line-height: 1.7;
+  }
+
+  /* ── the ecosystem the launches were run with, inside the case study the
+     work belongs to. No border of its own: one line per boundary. ── */
+  .brands { margin: 1.8rem 0 0; }
+  .brands .grp + .grp { margin-top: 1.8rem; }
+  .brands .lab { display: block; font-family: var(--mono); font-size: var(--t-micro);
+                 letter-spacing: 0.08em; color: var(--tone); margin: 0 0 0.6rem; }
+  /* row gap to zero because the links now carry 0.7rem of their own above
+     and below, which is the 44px floor and more air than the old 0.3rem gave. */
+  .brands .row { display: flex; flex-wrap: wrap; gap: 0 1.8rem; align-items: baseline; }
+  /* 0.7rem, not 0.35: the name sets at 22px of line box on a phone and the
+     floor is 44 on both axes. min-width covers a short one (BNB, Base). */
+  .brands a { display: inline-block; padding: 0.7rem 0; min-width: var(--tap);
+              font-family: var(--display); font-weight: normal;
+              line-height: 1.26; font-size: clamp(1.1rem, 3vw, 1.5rem); color: var(--ink); text-decoration: none; }
+  .brands a:hover { text-decoration: underline; }
+
+  .cases-head { margin-bottom: clamp(1.4rem, 4vw, 2rem); }
+  .cases-head .lead { font-size: var(--t-small); line-height: 1.55; color: var(--ink-soft);
+                      max-width: 34rem; margin: 0; }
+  /* ── what we did, at the foot of each case: the services, named the way
+     the offer names them. Only what that case actually shipped. ── */
+  .did { margin: clamp(1.8rem, 5vw, 2.6rem) 0 0; padding-top: 0.9rem;
+         border-top: 1px solid var(--rule); display: grid; gap: 0.9rem 2.4rem;
+         grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .did .did-lab { grid-column: 1 / -1; margin: 0; font-family: var(--mono);
+                  font-size: var(--t-micro); letter-spacing: 0.16em;
+                  text-transform: uppercase; color: var(--tone); }
+  .did p { margin: 0; }
+  .did b { display: block; font-family: var(--display); font-weight: normal;
+           font-size: 1.15rem; line-height: 1.25; margin-bottom: 0.25rem; }
+  .did span { display: block; font-family: var(--mono); font-size: var(--t-micro);
+              letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone);
+              line-height: 1.75; }
+
+  /* ── product surfaces and case studies, one grid for both ── */
+  .surfaces, .cases { margin: 1.8rem 0 0; }
+  .surfaces .lab, .cat .cat-lab {
+    display: block; font-family: var(--mono); font-size: var(--t-micro);
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--tone);
+    margin: 0 0 0.6rem;
+  }
+  .cat .cat-lab { color: var(--ink); border-top: 1px solid var(--rule); padding-top: 0.7rem; }
+  .cat + .cat { margin-top: 2rem; }
+  .cat .cat-note { font-size: var(--t-small); margin: 0 0 0.9rem; color: var(--ink-soft); }
+  .row {
+    display: grid; gap: 0.6rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  }
+  .row > * { display: block; text-decoration: none; color: var(--ink); }
+
+  .cat-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0; }
+  .cat-links a {
+    display: flex; align-items: center; gap: 0.6rem; min-height: var(--tap);
+    padding: 0.6rem 1.1rem; border: 1px solid var(--rule); border-radius: 2px;
+    text-decoration: none; color: var(--ink); background: var(--paper);
+    font-family: var(--mono); font-size: var(--t-mono); letter-spacing: 0.06em;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .cat-links a:hover, .cat-links a:focus-visible {
+    background: var(--card-bg); color: var(--card-ink); border-color: var(--card-bg);
+  }
+
+  /* ── media with nowhere to go opens full size in place ── */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50; display: flex;
+    align-items: center; justify-content: center;
+    background: rgba(14, 13, 11, 0.94); padding: 3vmin;
+    cursor: zoom-out; opacity: 0; transition: opacity 0.2s;
+  }
+  .lightbox.on { opacity: 1; }
+  .lightbox img, .lightbox video { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .lightbox .cap {
+    position: absolute; left: 0; right: 0; bottom: 1.1rem; text-align: center;
+    font-family: var(--mono); font-size: var(--t-micro); letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--card-tone); padding: 0 var(--pad);
+  }
+  @media (prefers-reduced-motion: reduce) { .lightbox { transition: none; } }
+
+  /* ── the brands, one line, no split between clients and partners (2026-12-21) ── */
+  .with { margin: 0 0 clamp(1.8rem, 5vw, 2.6rem); }
+  .with-lab { margin: 0 0 0.6rem; font-family: var(--mono); font-size: var(--t-micro);
+              letter-spacing: 0.16em; text-transform: uppercase; color: var(--tone); }
+  .with-names { margin: 0; max-width: 44rem; font-family: var(--display);
+                font-size: clamp(1.2rem, 3vw, 1.7rem); line-height: 1.35; color: var(--ink);
+                text-wrap: pretty; }
+  /* ── what he did on each brand: three tags, lit where he did it ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: clamp(1.8rem, 5vw, 2.6rem) 0 0;
+          padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+  .tags span { font-family: var(--mono); font-size: var(--t-micro); letter-spacing: 0.16em;
+               text-transform: uppercase; color: var(--tone); opacity: 0.4;
+               border: 1px solid currentColor; border-radius: 999px; padding: 0.3rem 0.7rem; }
+  .tags .on { color: var(--ink); opacity: 1; }
+
+  .writes { list-style: none; margin: clamp(1.4rem, 4vw, 2rem) 0 0; padding: 0;
+            display: grid; gap: clamp(2rem, 6vw, 3rem); max-width: 46rem; }
+  .writes a { display: block; text-decoration: none; color: var(--ink); }
+  .writes img { display: block; width: 100%; aspect-ratio: 5 / 2; object-fit: cover; border-radius: 2px; }
+  .writes .t { display: block; margin-top: 0.9rem; font-family: var(--display);
+               font-size: clamp(1.4rem, 3.4vw, 2rem); line-height: 1.2; text-wrap: balance; }
+  .writes .m { display: block; margin-top: 0.4rem; font-family: var(--mono); font-size: var(--t-micro);
+               letter-spacing: 0.16em; text-transform: uppercase; color: var(--tone); }
+  .writes a:hover .t, .writes a:focus-visible .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+  /* ── one page since 2026-12-21: films, brands, who, writing, each a stop on the bar ── */
+  .sec { padding-block: var(--band) 0; scroll-margin-top: 1rem; }
+  .films { scroll-margin-top: 1rem; }
+  .sec > .films-title { margin: 0 0 2.4rem; }
+  .sec .why { padding-block: 0; }
+  .sec .why + .why { padding-top: clamp(2.6rem, 7vw, 4rem); }
+  .founded { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1.2rem; max-width: 34rem; }
+  .founded li { font-size: var(--t-small); line-height: 1.55; color: var(--ink-soft); }
+  .founded li > b { display: block; font-family: var(--display); font-weight: normal;
+                    font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.25; margin-bottom: 0.2rem; }
+  .founded li > b a { border-bottom: 0; }
+  .founded li > b a:hover, .founded li > b a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  #writing { padding-bottom: var(--band); }
 </style>
 </head>
 <body>
 
 
 <div class="bar" id="bar">
-      <a class="name" href="/"><i>0</i>xR</a>
+      <a class="name" href="/" aria-label="Rodrigo Rivas Yassin">Rodrigo<span class="sur">&nbsp;Rivas Yassin</span></a>
       <nav>
-        <a href="/work">work</a>
-        <a href="/who">who</a>
+        <a href="/#films">films</a>
+        <a href="/#brands">brands</a>
+        <a href="/#who">who</a>
+        <a href="/#writing">writing</a>
       </nav>
     </div>
 
@@ -204,25 +360,18 @@
     <header class="hero">
   <div class="wrap">
     <p class="hello" data-scramble="mount" data-delay="0">Hello world, I'm Rodrigo Rivas&nbsp;Yassin.</p>
-    <h1 data-scramble="mount" data-delay="60">A crew of (&nbsp;one&nbsp;) human + {&nbsp;many&nbsp;}&nbsp;agents.</h1>
-    <p class="sub">We do brand strategy and generative media production at a fraction<br class="lb"> of the time/cost of an&nbsp;agency.</p>
+    <h1 data-scramble="mount" data-delay="60">Narrative dominance ops for&nbsp;founders.</h1>
+    <p class="sub">I shape your brand, make your media at top quality and high volume, and run the go&#8209;to&#8209;market so everyone sees your product.<br class="lb"> Right now I do it at Umia, as head of brand and&nbsp;marketing.</p>
   </div>
     <div class="stage" id="stage" aria-hidden="true">
       <canvas data-crew="rodrigo"></canvas>
-      <canvas data-crew="magi"></canvas>
-      <canvas data-crew="ye"></canvas>
-      <canvas data-crew="steve"></canvas>
-      <canvas data-crew="jean"></canvas>
-      <canvas data-crew="frank"></canvas>
-      <canvas data-crew="quent"></canvas>
-      <canvas data-crew="kim"></canvas>
     </div>
 </header>
 
 
-    <section class="films" id="films" aria-label="AI films">
+    <section class="films" id="films" aria-label="Films">
       <div class="wrap head">
-        <h2 class="films-title">AI films.</h2>
+        <h2 class="films-title">Films.</h2>
       </div>
       <div class="reel" id="reel"></div>
       <div class="wrap">
@@ -230,10 +379,140 @@
       </div>
     </section>
 
-    <div class="wrap">
+    <section class="sec wrap" id="brands" aria-label="Brands">
+      <h2 class="films-title">Brands.</h2>
+      <div class="cases-head" data-reveal>
+        <p class="lead">What I&rsquo;ve done for each brand I&rsquo;ve worked&nbsp;with.</p>
+      </div>
 
-      <section class="why" id="why" data-reveal>
-        <p class="label" data-scramble>Why we&rsquo;re here</p>
+      <div class="with" data-reveal>
+        <p class="with-lab">Worked or collabed with</p>
+        <p class="with-names">Umia, Pursuit, CardChase, All&eacute; Studios, Noirfonce, Sail, Fungi, Arbitrum, Base, Safe, Morpho, Gauntlet, Fluid, Cambrian, Turtle, Definitive, bond.credit, 11AM</p>
+      </div>
+      <details class="entry" id="umia">
+        <summary data-scramble-host>
+          <div><h2 data-scramble="hover" data-delay="0">Umia</h2></div>
+          <span class="when">Nov 2026 &ndash; now</span>
+        </summary>
+        <div class="body">
+          <p>Umia is where frontier founders raise, and where their projects are
+          backed from the start. I joined in November 2026 as head of brand and
+          marketing.</p>
+          <p>I run brand, media and go-to-market for Umia and for the projects
+          that launch on it, CardChase and Pursuit among them. Umia&rsquo;s own
+          films include the one for its new site, app and brand&nbsp;direction.</p>
+          <div class="cases" data-cases="umia"></div>
+          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span class="on">gtm</span></p>
+        </div>
+      </details>
+      <details class="entry" id="pursuit">
+        <summary data-scramble-host>
+          <div><h2 data-scramble="hover" data-delay="0">Pursuit</h2></div>
+          <span class="when">Nov 2026 &ndash; now</span>
+        </summary>
+        <div class="body">
+          <p>Pursuit is a dynasty fantasy sports platform, and one of the
+          projects on Umia.</p>
+          <p>Before it announced on Umia I refreshed its brand: a new P that
+          climbs on its own light, the wordmark and lockup, the app icon, the
+          card and the pack, and the pixel world its films live in. Then came
+          the films: its launch on Umia, its new CMO on its own account, and a
+          film cut from a call with its&nbsp;co-founder.</p>
+          <div class="cases" data-cases="pursuit"></div>
+          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span>gtm</span></p>
+        </div>
+      </details>
+      <details class="entry" id="noirfonce">
+        <summary data-scramble-host>
+          <div><h2 data-scramble="hover" data-delay="0">Noirfonce</h2></div>
+          <span class="when">Oct 2026</span>
+        </summary>
+        <div class="body">
+          <p>Noirfonce is a sneaker shop in Madrid and Nike&rsquo;s official
+          distributor since 2015.</p>
+          <p>In 1999 Budweiser put a group of friends on the phone yelling
+          &ldquo;Whassup?&rdquo; at each other, and a year later Scary Movie
+          handed the same call to the killer in the Scream mask.</p>
+          <p>For Noirfonce&rsquo;s Halloween drop I picked the call back up:
+          four friends on the line, a sneaker for a phone, one of them behind
+          a mask, and the shop&rsquo;s name in place of the greeting. It went
+          out on their account on 31&nbsp;October.</p>
+          <div class="cases" data-cases="noirfonce"></div>
+          <p class="tags" aria-label="What I did here"><span>brand</span><span class="on">media</span><span>gtm</span></p>
+        </div>
+      </details>
+      <details class="entry" id="alle">
+        <summary data-scramble-host>
+          <div><h2 data-scramble="hover" data-delay="0">All&eacute; Studios</h2></div>
+          <span class="when">Sep 2026 &ndash; now</span>
+        </summary>
+        <div class="body">
+          <p>Allé Studios is a Madrid streetwear label built on music, art,
+          cinema and sport, one era per collection. Before any content was
+          made I worked on the positioning: what the brand stands for and
+          who it is for.</p>
+          <p>Everything made since is built from it. The MID 90'S capsule came
+          first, 1990s New York: films set inside the era, and two marks for
+          it, the AS monogram reworked and a MID 90'S wordmark built to match.
+          Then the shop, rebuilt and launched on 8 November, and the films ran
+          on from Vice City to Black Friday and&nbsp;Christmas.</p>
+          <div class="cases" data-cases="alle"></div>
+          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span>gtm</span></p>
+        </div>
+      </details>
+      <details class="entry" id="sail">
+        <summary data-scramble-host>
+          <div><h2 data-scramble="hover" data-delay="0">Sail</h2></div>
+          <span class="when">Oct 2025 &ndash; Sep 2026</span>
+        </summary>
+        <div class="body">
+          <p>Rebranded Fungi into Sail and took the yield agent
+          institutional. It was the first agent to run swaps and bridges
+          autonomously and without custody, and it <a href="https://x.com/SaildotMoney/status/2042315862229577747"
+          target="_blank" rel="noopener">outperformed the stablecoin yield
+          market in Q1&nbsp;2026</a>.</p>
+          <p>The AI films started here, and verified followers and users
+          climbed once the films began shipping.</p>
+          <p class="impact">$700M in autonomous volume and $1M AUM at Sail, organic,
+            across roughly 1,000 Sail users and 56 yield sources integrated.</p>
+          <div class="surfaces" data-position="sail"></div>
+          <div class="cases" data-cases="sail"></div>
+          <div class="brands" id="eco"></div>
+          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span class="on">gtm</span></p>
+        </div>
+      </details>
+      <details class="entry" id="fungi">
+        <summary data-scramble-host>
+          <div><h2 data-scramble="hover" data-delay="0">Fungi</h2></div>
+          <span class="when">Dec 2023 &ndash; Oct 2025</span>
+        </summary>
+        <div class="body">
+          <p>Started as a natural language interface for DeFi, a ChatGPT for onchain finance that took plain English and executed it. The token
+          launched as go-to-market reached $9M market cap on Solana, with a
+          Telegram community of around 1,000.</p>
+          <p>Pivoted to the yield agent and launched it with a 24-hour
+          livestream, hitting $50k AUM in the first
+          week. I ran every surface it travelled on: brand, film, comms and
+          product.</p>
+          <div class="cases" data-cases="fungi"></div>
+          <p class="tags" aria-label="What I did here"><span class="on">brand</span><span class="on">media</span><span class="on">gtm</span></p>
+        </div>
+      </details>
+    </section>
+
+    <section class="sec wrap" id="who" aria-label="Who">
+      <h2 class="films-title">Who.</h2>
+      <div class="why" data-reveal>
+        <p>Born in Caracas, Venezuela. Based in&nbsp;Madrid.</p>
+        <p>Before joining Umia I co-founded three startups, which between them raised from venture capital several times. At each one I owned all of brand, media and go&#8209;to&#8209;market.</p>
+        <ul class="founded">
+          <li><b><a href="https://sail.money" target="_blank" rel="noopener">Sail</a></b>Agents that manage your money onchain without ever holding it. The first agent to run swaps and bridges on its own, without custody. It moved $700M in autonomous volume in one year, raised more than $1M, and <a href="https://x.com/SaildotMoney/status/2042315862229577747" target="_blank" rel="noopener">outperformed the stablecoin yield market</a>.</li>
+          <li><b>Fungi</b>A ChatGPT for onchain finance: plain English in, transactions out. Its token reached a $9M market cap on Solana, and Fungi later became&nbsp;Sail.</li>
+          <li><b>Boveda</b>Decentralized&nbsp;storage.</li>
+        </ul>
+      </div>
+      <div class="why" id="why" data-reveal>
+        <p class="label" data-scramble>Why I&rsquo;m here</p>
         <p>If you are a founder, whatever you make, somebody else can make too. Your
         competitor is calling the same model you&nbsp;are.</p>
         <p class="creed" data-scramble>Everything you sell is becoming a commodity.<br class="lb">
@@ -242,30 +521,23 @@
         the product in someone&rsquo;s hands. A <b>brand</b> is the coherency between all of these
         (they all tell the same&nbsp;story).</p>
         <p class="creed" data-scramble>Let&rsquo;s make both 100x&nbsp;better.</p>
-      </section>
-
-      <div class="next" data-reveal>
-        <p class="label" data-scramble>Start here</p>
-        <p class="addr"><a href="mailto:rodrigo@0xr.io?subject=A%20project">rodrigo@0xr.io</a></p>
-        <p class="what">Tell me what you are making and I&rsquo;ll get my crew on&nbsp;it.</p>
       </div>
-    </div>
+    </section>
+
+    <section class="sec wrap" id="writing" aria-label="Writing">
+      <h2 class="films-title">Writing.</h2>
+      <ul class="writes" id="write-list"></ul>
+    </section>
     </main>
 
     <footer class="foot">
       <canvas id="ascii" aria-hidden="true"></canvas>
-      <div class="foot-row"><span>&copy; 2026 0xR</span><nav>
-      <a href="https://x.com/0xRcap" target="_blank" rel="noopener">x</a>
+      <div class="foot-row"><span>&copy; 2026 Rodrigo Rivas Yassin</span><nav>
+      <a href="mailto:rodrigo@0xr.io">rodrigo@0xr.io</a>
+      <a href="https://x.com/rdrygooo" target="_blank" rel="noopener">x</a>
       <a href="https://www.youtube.com/@0xrcap" target="_blank" rel="noopener">youtube</a>
     </nav></div></footer>
 <script src="crew/rodrigo.model.js" defer></script>
-  <script src="crew/magi.model.js" defer></script>
-  <script src="crew/ye.model.js" defer></script>
-  <script src="crew/steve.model.js" defer></script>
-  <script src="crew/jean.model.js" defer></script>
-  <script src="crew/frank.model.js" defer></script>
-  <script src="crew/quent.model.js" defer></script>
-  <script src="crew/kim.model.js" defer></script>
   <script src="crew3d.js" defer></script>
   <script defer>
   /* ── the crew live in the hero ──
@@ -283,7 +555,7 @@
          registered and hidden: no loop runs for a figure nobody can see. */
       const cells = [...stage.querySelectorAll("[data-crew]")]
         .filter((c) => c.offsetParent !== null);
-      const scale = Math.max(2, Math.min(5, Math.floor(stage.clientWidth / 338)));
+      const scale = Math.max(3, Math.min(6, Math.floor(stage.clientWidth / 220)));
       handles = cells.map((c) => crew3d.register(c, window.crewModels[c.dataset.crew], { scale }));
       crew3d.neighbours(handles);
     };
@@ -300,7 +572,6 @@
   });
   </script>
   <script src="nav.js" defer></script>
-<script src="promo.js" defer></script>
 <script src="ascii.js" defer></script>
 <script src="player.js"></script>
 <script src="scramble.js" defer></script>
@@ -323,8 +594,8 @@
   }
 
   reel.innerHTML = films.map(it => {
-    const n = it.viewsWithQuotes ? it.viewsWithQuotes.toLocaleString() : "";
-    const cap = `<figcaption><b>${it.caption}</b>${n ? `<span>${n}</span>` : ""}</figcaption>`;
+    /* no view counts on the tiles (his ruling, 2026-12-21); the numbers stay in posts.json */
+    const cap = `<figcaption><b>${it.caption}</b></figcaption>`;
     const media = /\.(mp4|webm|mov)$/i.test(it.src)
       ? `<img src="media/${it.poster || it.src}" alt="" loading="lazy">`
         + `<video data-src="media/${it.src}" autoplay muted loop playsinline preload="none"></video>`
@@ -406,6 +677,177 @@
 })();
 </script>
 
+<script>
+/* ── the surfaces, from media/product.json, npm run posts ── */
+(async () => {
+  const mounts = [...document.querySelectorAll(".surfaces[data-position]")];
+  if (!mounts.length) return;
+  let data;
+  try {
+    const r = await fetch("media/product.json", { cache: "no-store" });
+    if (!r.ok) return;
+    data = await r.json();
+  } catch (e) { return; }
+
+  /* the video engine lives in player.js, shared with index.html */
+
+  for (const mount of mounts) {
+    const items = data.items.filter(i => i.position === mount.dataset.position);
+    if (!items.length) { mount.remove(); continue; }
+    mount.innerHTML = '<span class="lab">product and interface</span><div class="row">'
+      + items.map(i => {
+        const shot = i.src
+          ? `<img src="media/${i.poster}" alt="${i.label}" loading="lazy">`
+            + `<video data-src="media/${i.src}" autoplay muted loop playsinline preload="none"></video>`
+          : `<img src="media/${i.poster}" alt="${i.label}" loading="lazy">`;
+        return `<a class="opens-away" href="${i.href}" target="_blank" rel="noopener">`
+          + `<span class="shot">${shot}</span>`
+          + `<span class="tile-t">${i.label}</span></a>`;
+      }).join("")
+      + '</div>';
+    mount.querySelectorAll("a").forEach(a => mediaWall.observe(a));
+  }
+
+  /* the case studies use the same tiles and the same decoder discipline */
+  const caseMounts = [...document.querySelectorAll(".cases[data-cases]")];
+  if (caseMounts.length) {
+    let cases;
+    try {
+      const r = await fetch("media/cases.json", { cache: "no-store" });
+      if (r.ok) cases = await r.json();
+    } catch (e) { /* file:// leaves the block empty */ }
+    if (cases) {
+      const tile = (i) => {
+        const shot = i.src
+          ? `<span class="shot"><img src="media/${i.poster}" alt="" loading="lazy">`
+            + `<video data-src="media/${i.src}" autoplay muted loop playsinline preload="none"></video></span>`
+          : `<span class="shot"><img src="media/${i.poster}" alt="${i.label}" loading="lazy"></span>`;
+        const body = shot + `<span class="tile-t">${i.label}</span>`;
+        return i.href
+          ? `<a class="opens-away" href="${i.href}" target="_blank" rel="noopener">${body}</a>`
+          : `<span class="zoom opens-here" role="button" tabindex="0" data-full="media/${i.src || i.poster}"`
+            + ` data-kind="${i.src ? "video" : "image"}" data-label="${i.label}">${body}</span>`;
+      };
+      for (const m of caseMounts) {
+        const groups = cases[m.dataset.cases];
+        if (!groups || !groups.length) { m.remove(); continue; }
+        m.innerHTML = groups.map(g =>
+          `<div class="cat" id="${m.dataset.cases}-${g.cat.toLowerCase().replace(/ .*/, '')}"><span class="cat-lab">${g.cat}</span>`
+          + (g.note ? `<p class="cat-note">${g.note}</p>` : "")
+          + `<div class="row">${g.items.map(tile).join("")}</div>`
+          + ((g.links && g.links.length)
+              ? `<div class="cat-links">` + g.links.map(l =>
+                  `<a href="${l.href}" target="_blank" rel="noopener">`
+                  + `<span>${l.label}</span><span class="arw">&#8599;</span></a>`
+                ).join("") + `</div>`
+              : "")
+          + `</div>`
+        ).join("");
+        m.querySelectorAll(".row > *").forEach(el => mediaWall.observe(el));
+      }
+    }
+  }
+  /* open a tile that has no link at full size */
+  let box = null;
+  function close() {
+    if (!box) return;
+    box.classList.remove("on");
+    const gone = box;
+    box = null;
+    setTimeout(() => gone.remove(), 200);
+  }
+  function open(el) {
+    close();
+    const kind = el.dataset.kind, full = el.dataset.full;
+    box = document.createElement("div");
+    box.className = "lightbox";
+    box.innerHTML = (kind === "video"
+        ? `<video src="${full}" autoplay muted loop playsinline controls></video>`
+        : `<img src="${full}" alt="${el.dataset.label}">`)
+      + `<span class="cap">${el.dataset.label} / click anywhere to close</span>`;
+    document.body.appendChild(box);
+    void box.offsetWidth;
+    box.classList.add("on");
+    box.addEventListener("click", close);
+  }
+  document.addEventListener("click", e => {
+    const t = e.target.closest(".zoom");
+    if (t) open(t);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") return close();
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const t = document.activeElement && document.activeElement.closest(".zoom");
+    if (t) { e.preventDefault(); open(t); }
+  });
+  /* a closed <details> has no box, so nothing observes. Re-check on open. */
+  document.querySelectorAll("details.entry").forEach(d =>
+    d.addEventListener("toggle", () => {
+      if (!d.open) return;
+      d.querySelectorAll(".row > *, .reel .tile").forEach(el => { mediaWall.reobserve(el); });
+    }));
+})();
+</script>
+
+<script>
+/* ── the ecosystem and client lists, from media/totals.json, npm run posts ── */
+(async () => {
+  try {
+    const r = await fetch("media/totals.json", { cache: "no-store" });
+    if (!r.ok) return;
+    const totals = await r.json();
+    if (!totals.brands || !totals.brands.length) return;
+    document.getElementById("eco").innerHTML = totals.brands.map(g =>
+      `<div class="grp"><span class="lab">${g.label}</span><div class="row">`
+      + g.items.map(i => `<a href="${i.href}" target="_blank" rel="noopener">${i.name}</a>`).join("")
+      + `</div></div>`
+    ).join("");
+  } catch (e) { /* file:// leaves the lists empty */ }
+})();
+</script>
+
+<script>
+/* a link from the home page may target a closed case study: open the
+   entry before the jump lands, and again if the hash changes in place */
+(() => {
+  const openHash = () => {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    const d = el.closest("details");
+    if (d) d.open = true;
+    el.scrollIntoView();
+  };
+  addEventListener("hashchange", openHash);
+  if (location.hash) {
+    openHash();
+    /* the wall above fills in after this runs; land again once it has,
+       unless the reader has already moved */
+    let moved = false;
+    addEventListener("wheel", () => { moved = true; }, { once: true, passive: true });
+    addEventListener("touchmove", () => { moved = true; }, { once: true, passive: true });
+    addEventListener("load", () => { if (!moved) openHash(); }, { once: true });
+  }
+})();
+</script>
+
+<script>
+/* ── the articles, newest first, from media/press.json (npm run posts) ── */
+(async () => {
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const month = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  try {
+    const r = await fetch("media/press.json", { cache: "no-store" });
+    if (!r.ok) return;
+    const p = await r.json();
+    const items = [...(p.writings || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    document.getElementById("write-list").innerHTML = items.map((w) =>
+      `<li><a href="${esc(w.href)}" target="_blank" rel="noopener">`
+      + (w.cover ? `<img src="media/${esc(w.cover)}" alt="" loading="lazy">` : "")
+      + `<span class="t">${esc(w.title)}</span>`
+      + `<span class="m">${esc([w.outlet, w.date && month(w.date)].filter(Boolean).join(" / "))}</span></a></li>`).join("");
+  } catch (e) { /* file:// leaves the list empty */ }
+})();
+</script>
 <script src="music.js" defer></script>
 </body>
 </html>

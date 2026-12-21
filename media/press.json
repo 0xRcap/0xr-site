@@ -33,11 +33,21 @@
     {
       "kind": "article",
       "outlet": "X",
-      "author": "0xRcap",
+      "author": "rdrygooo",
+      "date": "2026-12-14",
+      "title": "the VC barbell wasn't built for the agent renaissance",
+      "cover": "writing/vc-barbell.jpg",
+      "href": "https://x.com/rdrygooo/status/2132472391762632756",
+      "source": "read off x.com/rdrygooo/articles on 2026-12-21: title, date and cover from his own article card"
+    },
+    {
+      "kind": "article",
+      "outlet": "X",
+      "author": "rdrygooo",
       "date": "2025-05-07",
       "title": "the agentic ui (for defi)",
       "cover": "writing/agentic-ui.jpg",
-      "href": "https://x.com/0xRcap/status/1920178727582904606",
+      "href": "https://x.com/rdrygooo/status/1920178727582904606",
       "source": "x.com/i/article/1920168820951449602 — author and date verified via the public oembed endpoint; title and cover supplied by Rodrigo"
     }
   ]

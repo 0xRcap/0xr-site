@@ -2,16 +2,88 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/index", "destination": "/", "permanent": true },
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/studio", "destination": "/work", "permanent": true },
-    { "source": "/studio.html", "destination": "/work", "permanent": true },
-    { "source": "/thesis", "destination": "/", "permanent": true },
-    { "source": "/thesis.html", "destination": "/", "permanent": true },
-    { "source": "/crew", "destination": "/who", "permanent": true },
-    { "source": "/crew.html", "destination": "/who", "permanent": true },
-    { "source": "/more", "destination": "/who", "permanent": true },
-    { "source": "/more.html", "destination": "/who", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/thesis",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/thesis.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/brands",
+      "destination": "/"
+    },
+    {
+      "source": "/brands.html",
+      "destination": "/"
+    },
+    {
+      "source": "/work",
+      "destination": "/"
+    },
+    {
+      "source": "/work.html",
+      "destination": "/"
+    },
+    {
+      "source": "/studio",
+      "destination": "/"
+    },
+    {
+      "source": "/studio.html",
+      "destination": "/"
+    },
+    {
+      "source": "/writing",
+      "destination": "/"
+    },
+    {
+      "source": "/writing.html",
+      "destination": "/"
+    },
+    {
+      "source": "/who",
+      "destination": "/"
+    },
+    {
+      "source": "/who.html",
+      "destination": "/"
+    },
+    {
+      "source": "/crew",
+      "destination": "/"
+    },
+    {
+      "source": "/crew.html",
+      "destination": "/"
+    },
+    {
+      "source": "/more",
+      "destination": "/"
+    },
+    {
+      "source": "/more.html",
+      "destination": "/"
+    }
   ]
 }
