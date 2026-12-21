@@ -12,6 +12,9 @@ const token = (id) => ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const CLIENTS = { Sail: "sail", Fungi: "fungi", "Alle Studios": "alle" };
 const folder = (client) => CLIENTS[client] ?? slug(client);
+/* how a name is written on the page, where it differs from the key */
+const SHOWN = { "Alle Studios": "Allé Studios" };
+const shown = (client) => SHOWN[client] ?? client;
 /* X refused its embed endpoint to scripts from December 2026 (HTTP 403). A post
    whose clip and poster are already in media/ builds from disk instead: the date
    comes from the post id, the length from ffprobe. A new post needs its final
@@ -69,7 +72,7 @@ for (const p of tiles) {
       src: mp4,
       poster: jpg,
       href: `https://x.com/${j.user.screen_name}/status/${p.id}`,
-      caption: `${p.client} / ${p.campaign}`,
+      caption: `${shown(p.client)} / ${p.campaign}`,
       client: p.client,
       campaign: p.campaign,
       views: p.views,
@@ -86,7 +89,7 @@ for (const p of tiles) {
         src: mp4,
         poster: jpg,
         href: `https://x.com/${p.account}/status/${p.id}`,
-        caption: `${p.client} / ${p.campaign}`,
+        caption: `${shown(p.client)} / ${p.campaign}`,
         client: p.client,
         campaign: p.campaign,
         views: p.views,
@@ -110,7 +113,7 @@ for (const o of data.offX ?? []) {
     const poster = [".jpg", ".png"].map((e) => stem + e).find((c) => existsSync(join(DIR, dir, c)));
     manifest.push({
       src: `${dir}/${o.asset}`, poster: poster ? `${dir}/${poster}` : undefined,
-      href: o.url, caption: `${o.client} / ${o.campaign}`,
+      href: o.url, caption: `${shown(o.client)} / ${o.campaign}`,
       client: o.client, campaign: o.campaign, views: o.views, date: o.date,
       amplifiedBy: [], viewsWithQuotes: o.views,
     });

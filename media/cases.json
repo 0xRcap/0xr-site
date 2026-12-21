@@ -2,7 +2,7 @@
   "noirfonce": [
     {
       "cat": "Film",
-      "note": "The short film for the Halloween drop, on their account.",
+      "note": "The film for the Halloween drop.",
       "items": [
         {
           "poster": "noirfonce/halloween.jpg",
@@ -18,7 +18,7 @@
   "alle": [
     {
       "cat": "Film",
-      "note": "Films made for the label, from the capsule to Christmas, running on its own account.",
+      "note": "From MID 90'S to Christmas, all on the label’s own account.",
       "items": [
         {
           "poster": "alle/mid-90s.jpg",
@@ -30,63 +30,63 @@
         {
           "poster": "alle/sk8trs.jpg",
           "src": "alle/sk8trs.mp4",
-          "label": "THE SK8TRS",
+          "label": "The SK8TRS",
           "href": "https://www.instagram.com/reel/DdHlLfyMOjA/",
           "ratio": 0.5625
         },
         {
           "poster": "alle/devil-shirt.jpg",
           "src": "alle/devil-shirt.mp4",
-          "label": "THE DEVIL SHIRT",
+          "label": "The devil shirt",
           "href": "https://www.instagram.com/reel/Ddj-ycCMCQQ/",
           "ratio": 0.5625
         },
         {
           "poster": "alle/hoodies-zipups.jpg",
           "src": "alle/hoodies-zipups.mp4",
-          "label": "HOODIES AND ZIP UPS",
+          "label": "Hoodies and zip-ups",
           "href": "https://www.instagram.com/reel/Dd7CxeDMDGX/",
           "ratio": 0.5625
         },
         {
           "poster": "alle/as-always-cooking.jpg",
           "src": "alle/as-always-cooking.mp4",
-          "label": "AS ALWAYS COOKING",
+          "label": "As always cooking",
           "href": "https://www.instagram.com/reel/DeKYwSfMQ6Z/",
           "ratio": 0.5625
         },
         {
           "poster": "alle/hoodie-season.jpg",
           "src": "alle/hoodie-season.mp4",
-          "label": "HOODIE SEASON",
+          "label": "Hoodie season",
           "href": "https://www.instagram.com/reel/DeZ9f4LM4ix/",
           "ratio": 0.5625
         },
         {
           "poster": "alle/black-friday-player-selected.jpg",
           "src": "alle/black-friday-player-selected.mp4",
-          "label": "PLAYER SELECTED",
+          "label": "Black Friday",
           "href": "https://www.instagram.com/reel/DgP__cKNeHv/",
           "ratio": 0.5625
         },
         {
           "poster": "alle/thanksgiving.jpg",
           "src": "alle/thanksgiving.mp4",
-          "label": "THANKSGIVING",
+          "label": "Thanksgiving",
           "href": "https://www.instagram.com/reel/DgP_0BZtVBX/",
           "ratio": 1.7778
         },
         {
           "poster": "alle/cyber-week.jpg",
           "src": "alle/cyber-week.mp4",
-          "label": "CYBER WEEK",
+          "label": "Cyber Week",
           "href": "https://www.instagram.com/reel/Dgavc8itStn/",
           "ratio": 0.5625
         },
         {
           "poster": "alle/christmas.jpg",
           "src": "alle/christmas.mp4",
-          "label": "CHRISTMAS",
+          "label": "Christmas",
           "href": "https://www.instagram.com/reel/DhJDbQyNHFa/",
           "ratio": 0.8
         }
@@ -95,11 +95,11 @@
     },
     {
       "cat": "Brand",
-      "note": "The label already had a monogram. For the capsule it was kept letter for letter and re-rendered for the era, and the MID 90'S wordmark was drawn to match it.",
+      "note": "The label already had its AS monogram. I kept the letters as they were, gave them a 1990s finish, and drew the MID 90'S wordmark to match.",
       "items": [
         {
           "poster": "alle/mark-as.jpg",
-          "label": "The AS monogram, reworked",
+          "label": "The AS monogram",
           "ratio": 1.7778
         },
         {
@@ -112,7 +112,7 @@
     },
     {
       "cat": "Product design",
-      "note": "The shop, rebuilt and launched on 8 November 2026.",
+      "note": "The shop, live since 8 November.",
       "items": [
         {
           "poster": "alle/site.jpg",
@@ -127,29 +127,29 @@
   "fungi": [
     {
       "cat": "Product design",
-      "note": "Two products = two interfaces. The natural language one took an instruction and executed it onchain. The yield agent replaced the conversation with a single screen.",
+      "note": "The first product was a chat that carried out your instruction onchain. The agent replaced the conversation with a single screen.",
       "items": [
         {
           "src": "fungi/mushy-agent.mp4",
           "poster": "fungi/ui-chat.jpg",
-          "label": "Natural language interface",
+          "label": "Chat interface",
           "ratio": 1.7778
         },
         {
           "src": "fungi/ui-walkthrough.mp4",
           "poster": "fungi/ui-walkthrough.jpg",
-          "label": "Natural language walkthrough",
+          "label": "Chat walkthrough",
           "ratio": 1.7778
         },
         {
           "poster": "fungi/ui-dashboard.jpg",
-          "label": "Yield agent dashboard",
+          "label": "Agent dashboard",
           "ratio": 1.6
         },
         {
           "src": "fungi/ui-openbeta.mp4",
           "poster": "fungi/ui-openbeta.jpg",
-          "label": "Yield agent dashboard, open beta",
+          "label": "Agent dashboard, open beta",
           "ratio": 1.6
         }
       ],
@@ -157,21 +157,21 @@
     },
     {
       "cat": "Brand",
-      "note": "One company + two products = two logos. The natural language interface carried a plain mushroom. When it became a yield agent that holds money, the logo got glasses: a character that does nothing but read the yield market and answer questions about it. The character was built out from there.",
+      "note": "The chat had a plain mushroom for a logo. For the agent the mushroom got glasses: a character that does nothing but read the market and answer questions about it. The rest of the character grew from there.",
       "items": [
         {
           "poster": "fungi/mark-nl-flat.jpg",
-          "label": "Natural language logo",
+          "label": "Chat logo",
           "ratio": 1
         },
         {
           "poster": "fungi/mark-nl-3d.jpg",
-          "label": "The same logo, rendered",
+          "label": "Chat logo, rendered",
           "ratio": 1
         },
         {
           "poster": "fungi/mark-agent.jpg",
-          "label": "Yield agent logo",
+          "label": "Agent logo",
           "ratio": 1
         },
         {
@@ -183,8 +183,8 @@
       "links": []
     },
     {
-      "cat": "Distribution",
-      "note": "The token launched on Solana as the go-to-market, and the build became the launch: 24 hours on stream, prototype shipped inside the window. From January 2025 the films ran weekly and were made end to end with AI, the first weekly comms strategy built that way. Partnerships started here too, co-marketing with the protocols the agent moved money into, which is the play I later expanded at Sail.",
+      "cat": "Go-to-market",
+      "note": "The token, the 24-hour livestream, and films every week from January 2025. I also began launching together with the finance apps the agent put money into, and did more of it at Sail.",
       "items": [
         {
           "poster": "fungi/token-marketcap.jpg",
@@ -194,21 +194,21 @@
         },
         {
           "poster": "sail/live-24h.jpg",
-          "label": "24-hour build livestream",
+          "label": "The 24-hour livestream",
           "href": "https://x.com/i/broadcasts/1LyxBWYlPMYKN",
           "ratio": 1.7778
         },
         {
           "src": "fungi/product-505004.mp4",
           "poster": "fungi/product-505004.jpg",
-          "label": "Two weeks in: $70K AUM",
+          "label": "Two weeks in, $70k under management",
           "href": "https://x.com/SaildotMoney/status/1919823539831505004",
           "ratio": 1.6
         },
         {
           "src": "fungi/fungi-agent-396071.mp4",
           "poster": "fungi/fungi-agent-396071.jpg",
-          "label": "Agent update film",
+          "label": "Fungi agent",
           "href": "https://x.com/SaildotMoney/status/1880331092227396071",
           "ratio": 1
         }
@@ -219,7 +219,7 @@
   "sail": [
     {
       "cat": "Brand",
-      "note": "Every brand element is on the Sail account and the site.",
+      "note": "The brand on Sail’s X account and site.",
       "items": [
         {
           "poster": "sail/x-account.jpg",
@@ -238,12 +238,12 @@
     },
     {
       "cat": "Press",
-      "note": "The 11AM interview, on agent driven finance.",
+      "note": "An interview on 11AM, Seed Club’s live show.",
       "items": [
         {
           "src": "11am/interview-591573.mp4",
           "poster": "11am/interview-591573.jpg",
-          "label": "On agent driven finance",
+          "label": "On AI agents that manage money",
           "href": "https://x.com/11AMdotclub/status/1986591238867591573",
           "ratio": 1.7778
         }
@@ -254,7 +254,7 @@
   "umia": [
     {
       "cat": "Film",
-      "note": "The launch films for the projects on Umia, and Umia's own.",
+      "note": "The launch film for CardChase, and Umia’s own films.",
       "items": [
         {
           "poster": "umia/cardchase-launch-935574.jpg",
@@ -294,7 +294,7 @@
         {
           "poster": "umia/new-site-and-app-422241.jpg",
           "src": "umia/new-site-and-app-422241.mp4",
-          "label": "New site, app and brand direction",
+          "label": "New site and app",
           "href": "https://x.com/umia_finance/status/2133275789810422241",
           "ratio": 1.7778
         }
@@ -305,11 +305,11 @@
   "pursuit": [
     {
       "cat": "Brand",
-      "note": "The refresh, locked before Pursuit announced on 18 November.",
+      "note": "The refresh, finished before Pursuit announced on 18 November.",
       "items": [
         {
           "poster": "pursuit/brand-lockup-lit.jpg",
-          "label": "The P and the lockup, lit",
+          "label": "The P and the full logo, lit",
           "ratio": 1.7778
         },
         {
@@ -342,7 +342,7 @@
     },
     {
       "cat": "Film",
-      "note": "Its launch on Umia, its new CMO, and a call with its co-founder.",
+      "note": "Its launch on Umia, its new CMO, and an archival film cut from a call with its co-founder.",
       "items": [
         {
           "poster": "pursuit/launch-on-umia-373237.jpg",
@@ -354,7 +354,7 @@
         {
           "poster": "pursuit/new-signing-192486.jpg",
           "src": "pursuit/new-signing-192486.mp4",
-          "label": "The new CMO",
+          "label": "New signing",
           "href": "https://x.com/pursuitsportsgg/status/2128184353096192486",
           "ratio": 1.7778
         },
