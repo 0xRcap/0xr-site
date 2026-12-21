@@ -18,7 +18,7 @@
   "alle": [
     {
       "cat": "Film",
-      "note": "Every film made for the label so far, from the capsule to Christmas, running on its own account.",
+      "note": "Films made for the label, from the capsule to Christmas, running on its own account.",
       "items": [
         {
           "poster": "alle/mid-90s.jpg",
@@ -60,13 +60,6 @@
           "src": "alle/hoodie-season.mp4",
           "label": "HOODIE SEASON",
           "href": "https://www.instagram.com/reel/DeZ9f4LM4ix/",
-          "ratio": 0.5625
-        },
-        {
-          "poster": "alle/vice-city.jpg",
-          "src": "alle/vice-city.mp4",
-          "label": "VICE CITY",
-          "href": "https://www.instagram.com/reel/DgDi4Yeu3Mn/",
           "ratio": 0.5625
         },
         {

@@ -1167,9 +1167,8 @@
       "client": "Alle Studios",
       "campaign": "Vice City",
       "views": 43400,
-      "asset": "vice-city.mp4",
       "date": "2026-11-22",
-      "note": "Play count read from the account's own reels grid, 2026-12-21 (shown rounded as 43.4K). Tile cut from yuki/projects/alle-gta-wardrobe/out/film-v4-no-tee.mp4 (10.0 s, delivered 22 Nov as ALLE-GTA-WARDROBE-NO-TEE)."
+      "note": "Off the site on his word, 2026-12-21; the post still counts in the totals, so do not add the film back. Play count read from the account's own reels grid, 2026-12-21 (shown rounded as 43.4K). Film: yuki/projects/alle-gta-wardrobe/out/film-v4-no-tee.mp4."
     },
     {
       "slug": "alle-cyber-week",
@@ -1500,7 +1499,7 @@
     "alle": [
       {
         "cat": "Film",
-        "note": "Every film made for the label so far, from the capsule to Christmas, running on its own account.",
+        "note": "Films made for the label, from the capsule to Christmas, running on its own account.",
         "items": [
           {
             "poster": "alle/mid-90s.jpg",
@@ -1537,12 +1536,6 @@
             "src": "alle/hoodie-season.mp4",
             "label": "HOODIE SEASON",
             "href": "https://www.instagram.com/reel/DeZ9f4LM4ix/"
-          },
-          {
-            "poster": "alle/vice-city.jpg",
-            "src": "alle/vice-city.mp4",
-            "label": "VICE CITY",
-            "href": "https://www.instagram.com/reel/DgDi4Yeu3Mn/"
           },
           {
             "poster": "alle/black-friday-player-selected.jpg",
