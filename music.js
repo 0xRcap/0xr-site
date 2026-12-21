@@ -6,7 +6,7 @@
    takeover. Nothing loads until a track is played. */
 (() => {
   const TRACKS = [
-    { title: "Residue", artist: "0xR", album: "Residue", src: "/media/music/residue.mp3", cover: "/media/music/residue-cover.jpg" },
+    { title: "Residue", artist: "Rodrigo Rivas Yassin", album: "Residue", src: "/media/music/residue.mp3", cover: "/media/music/residue-cover.jpg" },
   ];
   const KEY = "0xr-music";
   const nav = document.querySelector(".bar nav");
@@ -16,7 +16,7 @@
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "music-btn";
   btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "ipod");
-  btn.setAttribute("aria-label", "wav, the 0xR music player");   // the label is a file format; the name says what it opens
+  btn.setAttribute("aria-label", "wav, the music player");   // the label is a file format; the name says what it opens
   btn.innerHTML = 'wav<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
   nav.appendChild(btn);
   const RAF = window.requestAnimationFrame.bind(window);   // kept: the frozen page underneath loses its own
@@ -44,7 +44,7 @@
   };
   const pod = document.createElement("div");
   pod.className = "ipod"; pod.id = "ipod"; pod.hidden = true;
-  pod.setAttribute("role", "dialog"); pod.setAttribute("aria-label", "0xR music player");
+  pod.setAttribute("role", "dialog"); pod.setAttribute("aria-label", "music player");
   pod.innerHTML = `
     <div class="ipod-screen">
       <div class="lcd-head"><span class="lcd-state" aria-hidden="true"></span><span class="lcd-title"></span><span class="lcd-batt" aria-hidden="true"></span></div>
@@ -276,7 +276,7 @@
     if (!u) return;
     e.preventDefault();
     frame = document.createElement("iframe");
-    frame.className = "wav-frame"; frame.title = "0xR"; frame.src = u.href;
+    frame.className = "wav-frame"; frame.title = "Rodrigo Rivas Yassin"; frame.src = u.href;
     frame.addEventListener("load", follow);
     frame.addEventListener("load", freeze, { once: true });
     document.body.appendChild(frame);

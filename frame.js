@@ -7,7 +7,7 @@
 (() => {
   const HUMAN = [
     ["human"],
-    ["@0xRcap", "https://x.com/0xRcap", "Rodrigo on X"],
+    ["@rdrygooo", "https://x.com/rdrygooo", "Rodrigo on X"],
     ["in/rodrigo-rivas-yassin", "https://www.linkedin.com/in/rodrigo-rivas-yassin/", "Rodrigo on LinkedIn"],
   ];
   const ROLE = { magi: "chief of staff", ye: "brand", quent: "films", jean: "art direction", frank: "copywriting", steve: "design", kim: "go to market" };

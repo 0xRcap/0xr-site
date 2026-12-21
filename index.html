@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>0xR / brand + media</title>
+<title>Rodrigo Rivas Yassin / brand + media + gtm</title>
 <meta name="author" content="Rodrigo Rivas Yassin">
-<meta name="description" content="We do brand strategy and generative media production at a fraction of the time/cost of an agency.">
+<meta name="description" content="Narrative dominance ops for founders. I shape your brand, make your media and run the go-to-market so everyone sees your product.">
 <link rel="canonical" href="https://0xr.io/">
 <link rel="icon" href="favicon.png" type="image/png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="0xR">
-<meta property="og:title" content="0xR / brand + media">
-<meta property="og:description" content="We do brand strategy and generative media production at a fraction of the time/cost of an agency.">
+<meta property="og:site_name" content="Rodrigo Rivas Yassin">
+<meta property="og:title" content="Rodrigo Rivas Yassin / brand + media + gtm">
+<meta property="og:description" content="Narrative dominance ops for founders. I shape your brand, make your media and run the go-to-market so everyone sees your product.">
 <meta property="og:url" content="https://0xr.io/">
 <meta property="og:image" content="https://0xr.io/media/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="0xR / brand + media">
-<meta name="twitter:description" content="We do brand strategy and generative media production at a fraction of the time/cost of an agency.">
+<meta name="twitter:title" content="Rodrigo Rivas Yassin / brand + media + gtm">
+<meta name="twitter:description" content="Narrative dominance ops for founders. I shape your brand, make your media and run the go-to-market so everyone sees your product.">
 <meta name="twitter:image" content="https://0xr.io/media/card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,36 +83,9 @@
       position: absolute; bottom: 0; display: block;
       image-rendering: pixelated; transform: translateX(-50%);
     }
-    /* He stands alone on the left; the seven stand together on the right, with
-       real air between, MAGI first: the chief of staff stands at his side
-       (2026-10-22). The group's band (28% to 92%, so 10.67% of the stage
-       between centres) is what sets the scale: seven figures 36 voxels wide stop
-       overlapping when 0.1067 * stage width >= 36 * scale, which is the /338
-       divisor in the script below (it was /282 for six at 12.8%). */
-    .stage [data-crew="rodrigo"] { left: 8%; }
-    .stage [data-crew="magi"]    { left: 28%; }
-    .stage [data-crew="ye"]      { left: 38.67%; }
-    .stage [data-crew="steve"]   { left: 49.33%; }
-    .stage [data-crew="jean"]    { left: 60%; }
-    .stage [data-crew="frank"]   { left: 70.67%; }
-    .stage [data-crew="quent"]   { left: 81.33%; }
-    .stage [data-crew="kim"]     { left: 92%; }
-
-    /* Under 600px there is no room for him as an eighth. At the phone scale of
-       2 the seven need 36*2/0.1067 = 675px of stage for their boxes to stand
-       apart, though the drawn figures are half that wide, and he would take a
-       fifth of the width to say what the who page already says. He drops out
-       and the seven take the full width back, 12% to 88%. */
-    @media (max-width: 599px) {
-      .stage [data-crew="rodrigo"] { display: none; }
-      .stage [data-crew="magi"]    { left: 12%; }
-      .stage [data-crew="ye"]      { left: 24.67%; }
-      .stage [data-crew="steve"]   { left: 37.33%; }
-      .stage [data-crew="jean"]    { left: 50%; }
-      .stage [data-crew="frank"]   { left: 62.67%; }
-      .stage [data-crew="quent"]   { left: 75.33%; }
-      .stage [data-crew="kim"]     { left: 88%; }
-    }
+    /* Only him now (2026-12-21, "now its only me not my agents"), centred,
+       clear of the new-film card that opens bottom right. */
+    .stage [data-crew="rodrigo"] { left: 50%; }
 
   :root { --terrain: 44vh; }
   @media (max-height: 760px), (max-width: 700px) { :root { --terrain: 34vh; } }
@@ -193,7 +166,7 @@
 
 
 <div class="bar" id="bar">
-      <a class="name" href="/"><i>0</i>xR</a>
+      <a class="name" href="/">Rodrigo Rivas Yassin</a>
       <nav>
         <a href="/work">work</a>
         <a href="/who">who</a>
@@ -204,18 +177,11 @@
     <header class="hero">
   <div class="wrap">
     <p class="hello" data-scramble="mount" data-delay="0">Hello world, I'm Rodrigo Rivas&nbsp;Yassin.</p>
-    <h1 data-scramble="mount" data-delay="60">A crew of (&nbsp;one&nbsp;) human + {&nbsp;many&nbsp;}&nbsp;agents.</h1>
-    <p class="sub">We do brand strategy and generative media production at a fraction<br class="lb"> of the time/cost of an&nbsp;agency.</p>
+    <h1 data-scramble="mount" data-delay="60">Narrative dominance ops for&nbsp;founders.</h1>
+    <p class="sub">I shape your brand, make your media at top quality and high volume, and run the go&#8209;to&#8209;market so everyone sees your product.<br class="lb"> Right now I do it at Umia, as head of brand and&nbsp;marketing.</p>
   </div>
     <div class="stage" id="stage" aria-hidden="true">
       <canvas data-crew="rodrigo"></canvas>
-      <canvas data-crew="magi"></canvas>
-      <canvas data-crew="ye"></canvas>
-      <canvas data-crew="steve"></canvas>
-      <canvas data-crew="jean"></canvas>
-      <canvas data-crew="frank"></canvas>
-      <canvas data-crew="quent"></canvas>
-      <canvas data-crew="kim"></canvas>
     </div>
 </header>
 
@@ -233,7 +199,7 @@
     <div class="wrap">
 
       <section class="why" id="why" data-reveal>
-        <p class="label" data-scramble>Why we&rsquo;re here</p>
+        <p class="label" data-scramble>Why I&rsquo;m here</p>
         <p>If you are a founder, whatever you make, somebody else can make too. Your
         competitor is calling the same model you&nbsp;are.</p>
         <p class="creed" data-scramble>Everything you sell is becoming a commodity.<br class="lb">
@@ -247,25 +213,18 @@
       <div class="next" data-reveal>
         <p class="label" data-scramble>Start here</p>
         <p class="addr"><a href="mailto:rodrigo@0xr.io?subject=A%20project">rodrigo@0xr.io</a></p>
-        <p class="what">Tell me what you are making and I&rsquo;ll get my crew on&nbsp;it.</p>
+        <p class="what">Tell me what you are making and when it&nbsp;launches.</p>
       </div>
     </div>
     </main>
 
     <footer class="foot">
       <canvas id="ascii" aria-hidden="true"></canvas>
-      <div class="foot-row"><span>&copy; 2026 0xR</span><nav>
-      <a href="https://x.com/0xRcap" target="_blank" rel="noopener">x</a>
+      <div class="foot-row"><span>&copy; 2026 Rodrigo Rivas Yassin</span><nav>
+      <a href="https://x.com/rdrygooo" target="_blank" rel="noopener">x</a>
       <a href="https://www.youtube.com/@0xrcap" target="_blank" rel="noopener">youtube</a>
     </nav></div></footer>
 <script src="crew/rodrigo.model.js" defer></script>
-  <script src="crew/magi.model.js" defer></script>
-  <script src="crew/ye.model.js" defer></script>
-  <script src="crew/steve.model.js" defer></script>
-  <script src="crew/jean.model.js" defer></script>
-  <script src="crew/frank.model.js" defer></script>
-  <script src="crew/quent.model.js" defer></script>
-  <script src="crew/kim.model.js" defer></script>
   <script src="crew3d.js" defer></script>
   <script defer>
   /* ── the crew live in the hero ──
@@ -283,7 +242,7 @@
          registered and hidden: no loop runs for a figure nobody can see. */
       const cells = [...stage.querySelectorAll("[data-crew]")]
         .filter((c) => c.offsetParent !== null);
-      const scale = Math.max(2, Math.min(5, Math.floor(stage.clientWidth / 338)));
+      const scale = Math.max(3, Math.min(6, Math.floor(stage.clientWidth / 220)));
       handles = cells.map((c) => crew3d.register(c, window.crewModels[c.dataset.crew], { scale }));
       crew3d.neighbours(handles);
     };
