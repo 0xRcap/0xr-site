@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* the old pages are sections now (2026-12-21). vercel.json serves this page at
+   their paths; this puts the address back on / and keeps a deep link's own
+   hash (/work#sail opens Sail), else jumps to the section the page became. */
+(() => {
+  const was = { brands: "brands", work: "brands", studio: "brands", writing: "writing", who: "who", crew: "who", more: "who" };
+  const to = was[location.pathname.replace(/^\/|\.html$|\/$/g, "")];
+  if (to) history.replaceState(null, "", "/" + (location.hash || "#" + to));
+})();
+</script>
 <title>Rodrigo Rivas Yassin / brand + media + gtm</title>
 <meta name="author" content="Rodrigo Rivas Yassin">
 <meta name="description" content="Narrative dominance ops for founders. I shape your brand, make your media and run the go-to-market so everyone sees your product.">
@@ -800,12 +810,22 @@
    entry before the jump lands, and again if the hash changes in place */
 (() => {
   const openHash = () => {
-    const el = document.getElementById(location.hash.slice(1));
-    const d = el && el.closest("details");
-    if (d) { d.open = true; el.scrollIntoView(); }
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    const d = el.closest("details");
+    if (d) d.open = true;
+    el.scrollIntoView();
   };
   addEventListener("hashchange", openHash);
-  if (location.hash) openHash();
+  if (location.hash) {
+    openHash();
+    /* the wall above fills in after this runs; land again once it has,
+       unless the reader has already moved */
+    let moved = false;
+    addEventListener("wheel", () => { moved = true; }, { once: true, passive: true });
+    addEventListener("touchmove", () => { moved = true; }, { once: true, passive: true });
+    addEventListener("load", () => { if (!moved) openHash(); }, { once: true });
+  }
 })();
 </script>
 
