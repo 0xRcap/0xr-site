@@ -43,7 +43,7 @@ moved under him. Old paths redirect permanently: `/index`, `/home`, `/thesis`
 go to `/`; `/studio` goes to `/work`; `/crew` and `/more` go to `/who`.
 Add a redirect whenever a page is renamed, because shared links outlive the page.
 
-**The films wall runs newest first, never by views** (his ruling, 2026-12-03). Every tile carries a date, Instagram ones included (`date` on each `offX` entry).
+**The films wall runs newest first, never by views** (his ruling, 2026-12-03). Since 2026-12-21 no brand runs together: `scripts/posts.mjs` takes, for each slot, the newest film whose brand differs from the two before it. No view counts show on the tiles or in the press list (his ruling, 2026-12-21); the numbers stay in `posts.json`. Every tile carries a date, Instagram ones included (`date` on each `offX` entry).
 
 **Quote views count on the tile** (his ask, 2026-12-03): a quote of a clip adds its views to that clip, except quotes from his own account (0xRcap, now rdrygooo) and from the post's own publisher.
 

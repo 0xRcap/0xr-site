@@ -282,8 +282,8 @@
   }
 
   reel.innerHTML = films.map(it => {
-    const n = it.viewsWithQuotes ? it.viewsWithQuotes.toLocaleString() : "";
-    const cap = `<figcaption><b>${it.caption}</b>${n ? `<span>${n}</span>` : ""}</figcaption>`;
+    /* no view counts on the tiles (his ruling, 2026-12-21); the numbers stay in posts.json */
+    const cap = `<figcaption><b>${it.caption}</b></figcaption>`;
     const media = /\.(mp4|webm|mov)$/i.test(it.src)
       ? `<img src="media/${it.poster || it.src}" alt="" loading="lazy">`
         + `<video data-src="media/${it.src}" autoplay muted loop playsinline preload="none"></video>`

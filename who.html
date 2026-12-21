@@ -203,7 +203,7 @@
         + `<span class="meta">${esc([w.outlet, w.date && month(w.date)].filter(Boolean).join(" / "))}</span></li>`).join("");
       document.getElementById("press-list").innerHTML = p.tiles.map((t) =>
         `<li data-poster="${esc(t.poster)}"${t.src ? ` data-clip="${esc(t.src)}"` : ""}><span class="co"><a href="${esc(t.href)}" target="_blank" rel="noopener">${esc(t.title.replace(/\s+\u2014\s+/g, ", "))}</a></span>`
-        + `<span class="meta">${t.src ? "clip" : "live"} / ${esc(t.client)} / ${t.views.toLocaleString()} impressions</span></li>`).join("");
+        + `<span class="meta">${t.src ? "clip" : "live"} / ${esc(t.client)}</span></li>`).join("");
     } catch (e) { /* file://: the lists just stay empty */ }
   })();
 

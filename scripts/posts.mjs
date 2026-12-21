@@ -123,6 +123,17 @@ for (const o of data.offX ?? []) {
 /* Newest first, never by views (his ruling, 2026-12-03). Undated tiles go last;
    the sort is stable, so a tie keeps the order of posts.json. */
 manifest.sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
+/* ...and no brand runs together (his ruling, 2026-12-21). Each slot takes the
+   newest film whose brand differs from the GAP films before it; failing that,
+   from the one before it; failing that, the newest left. */
+const GAP = 2;
+const byDate = manifest.splice(0);
+while (byDate.length) {
+  const recent = manifest.slice(-GAP).map((t) => t.client);
+  let i = byDate.findIndex((t) => !recent.includes(t.client));
+  if (i < 0) i = byDate.findIndex((t) => t.client !== recent.at(-1));
+  manifest.push(byDate.splice(Math.max(i, 0), 1)[0]);
+}
 writeFileSync(join(DIR, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 
 const off = (data.offX ?? []).reduce((s, o) => s + (o.views || 0), 0);
