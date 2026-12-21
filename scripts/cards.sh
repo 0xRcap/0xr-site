@@ -15,14 +15,14 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 trap 'rm -rf "$TMP"' EXIT
 
 [ -x "$CHROME" ] || { echo "Chrome not found at $CHROME"; exit 1; }
-cp "$SITE/fonts/oliveira.otf" "$SITE/media/mark-0xr.svg" "$TMP/"
+cp "$SITE/fonts/oliveira.otf" "$TMP/"
 
 # slug | line 1, the offer | line 2, the position
 # One card serves every page: they carried identical copy as four identical
 # files. An empty slug writes media/card.jpg. Add rows back if a page ever
 # earns its own.
 CARDS=(
-"|Brand strategy + generative media production.|One human, many agents."
+"|Narrative dominance ops for founders.|Brand, media, gtm."
 )
 
 for row in "${CARDS[@]}"; do
@@ -40,9 +40,8 @@ for row in "${CARDS[@]}"; do
        font-weight:normal; max-width:13em; text-wrap:balance; }
   .pos { font-family:ui-monospace,Menlo,monospace; font-size:26px;
          letter-spacing:0.12em; text-transform:uppercase; color:#8A8781; }
-  /* the mark is drawn, not set: Oliveira's zero and its capital O are the same
-     height and 6% apart in width, so 0xR set live in it reads OxR. */
-  .top { height:40px; width:auto; align-self:flex-start; }
+  /* his name, set in the display face, as the nav sets it (2026-12-21) */
+  .top { font-size:40px; line-height:1; align-self:flex-start; }
   .foot { display:flex; justify-content:flex-end; align-items:baseline;
           font-family:ui-monospace,Menlo,monospace; font-size:19px;
           letter-spacing:0.1em; text-transform:uppercase; color:#8A8781; }
@@ -50,7 +49,7 @@ for row in "${CARDS[@]}"; do
               letter-spacing:0.1em; text-transform:none; color:#0E0D0B;
               font-weight:normal; white-space:nowrap; }
 </style>
-<img class="top" src="mark-0xr.svg" alt="0xR">
+<p class="top">Rodrigo Rivas Yassin</p>
 <div class="say"><h1>$line1</h1><p class="pos">$line2</p></div>
 EOF
   ( cd "$TMP" && "$CHROME" --headless=new --disable-gpu --hide-scrollbars \
