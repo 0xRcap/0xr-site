@@ -132,6 +132,17 @@ h2 { font-size: var(--t-h2); line-height: 1.2; margin-bottom: 1.2rem; }
   color: var(--card-ink); text-decoration: none; opacity: 0.85;
 }
 .bar nav a:hover, .bar nav a[aria-current] { opacity: 1; }
+/* five stops do not fit beside the full name on a phone: it ran over "films"
+   and "brands" (2026-12-21). First name there, all of it from 560 up. */
+@media (max-width: 559px) {
+  .bar { gap: 0.5rem; }
+  .bar .sur { display: none; }
+  .bar nav a, .bar nav button { padding-inline: clamp(0.24rem, 1.9vw, 0.6rem); }
+}
+@media (max-width: 345px) {
+  .bar .name { font-size: 1.05rem; }
+  .bar nav a, .bar nav button { font-size: 0.72rem; }
+}
 
 /* ── the footer: the terrain is the ground the whole site stands on ──
    The glyphs fade out across the bottom third so the links are read rather
