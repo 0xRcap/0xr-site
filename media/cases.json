@@ -368,5 +368,21 @@
       ],
       "links": []
     }
+  ],
+  "slopcash": [
+    {
+      "cat": "Film",
+      "note": "The first 20 seconds. The whole film is on X.",
+      "items": [
+        {
+          "poster": "slop-cash/live-on-umia-024079.jpg",
+          "src": "slop-cash/live-on-umia-024079.mp4",
+          "label": "Live on Umia",
+          "href": "https://x.com/umia_finance/status/2135767443742024079",
+          "ratio": 1.7778
+        }
+      ],
+      "links": []
+    }
   ]
 }

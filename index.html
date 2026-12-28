@@ -11,6 +11,7 @@
   const was = { brands: "brands", work: "brands", studio: "brands", writing: "writing", who: "who", crew: "who", more: "who" };
   const to = was[location.pathname.replace(/^\/|\.html$|\/$/g, "")];
   if (to) history.replaceState(null, "", "/" + (location.hash || "#" + to));
+  if (location.hash === "#films") history.replaceState(null, "", location.pathname + location.search + "#media");   /* the section was called films until 2026-12-28 */
 })();
 </script>
 <title>Rodrigo Rivas Yassin / brand + media + gtm</title>
@@ -348,7 +349,7 @@
 <div class="bar" id="bar">
       <a class="name" href="/" aria-label="Rodrigo Rivas Yassin">Rodrigo<span class="sur">&nbsp;Rivas Yassin</span></a>
       <nav>
-        <a href="#films">films</a>
+        <a href="#media">media</a>
         <a href="#brands">brands</a>
         <a href="#who">who</a>
         <a href="#writing">writing</a>
@@ -368,9 +369,9 @@
 </header>
 
 
-    <section class="films" id="films" aria-label="Films">
+    <section class="films" id="media" aria-label="Media">
       <div class="wrap head">
-        <h2 class="films-title">Films.</h2>
+        <h2 class="films-title">Media.</h2>
       </div>
       <div class="reel" id="reel"></div>
       <div class="wrap">
@@ -382,7 +383,7 @@
       <h2 class="films-title">Brands.</h2>
       <div class="with" data-reveal>
         <p class="with-lab">Worked or collabed with</p>
-        <p class="with-names">Umia, Pursuit, CardChase, All&eacute; Studios, Noirfonce, Sail, Fungi, Arbitrum, Base, Safe, Morpho, Gauntlet, Fluid, Cambrian, Turtle, Definitive, bond.credit, 11AM</p>
+        <p class="with-names">Umia, Pursuit, CardChase, Slop Cash, All&eacute; Studios, Noirfonce, Sail, Fungi, Arbitrum, Base, Safe, Morpho, Gauntlet, Fluid, Cambrian, Turtle, Definitive, bond.credit, 11AM</p>
       </div>
       <details class="entry" id="umia">
         <summary data-scramble-host>
@@ -394,7 +395,7 @@
           <p>Umia is where founders raise from the market and build with it.
           I&rsquo;m its head of brand and&nbsp;marketing.</p>
           <p>I run brand, media and go-to-market for Umia and for the projects
-          that launch on it, like CardChase and&nbsp;Pursuit.</p>
+          that launch on it, like CardChase, Pursuit and Slop&nbsp;Cash.</p>
           <div class="cases" data-cases="umia"></div>
         </div>
       </details>
@@ -402,7 +403,7 @@
         <summary data-scramble-host>
           <div><h2 data-scramble="hover" data-delay="0">Pursuit</h2></div>
           <span class="what">brand / media</span>
-          <span class="when">Nov 2026 &ndash; now</span>
+          <span class="when">Nov 2026</span>
         </summary>
         <div class="body">
           <p>Pursuit is a fantasy sports platform where you keep your players from
@@ -411,6 +412,22 @@
           the app icon, the player card and its pack, and the pixel style of
           its films. Then I made the&nbsp;films.</p>
           <div class="cases" data-cases="pursuit"></div>
+        </div>
+      </details>
+      <details class="entry" id="slop-cash">
+        <summary data-scramble-host>
+          <div><h2 data-scramble="hover" data-delay="0">Slop Cash</h2></div>
+          <span class="what">media</span>
+          <span class="when">Dec 2026</span>
+        </summary>
+        <div class="body">
+          <p>Slop Cash pays people for the code that open-source projects accept,
+          and is one of the projects on&nbsp;Umia.</p>
+          <p>I made its film, two minutes long. Anyone&rsquo;s AI can write code
+          now, somebody still has to check it, and Slop Cash pays only for the
+          work that person accepts. Its co-founder Drew tells part of it. It went
+          out on Umia&rsquo;s account on 23&nbsp;December.</p>
+          <div class="cases" data-cases="slopcash"></div>
         </div>
       </details>
       <details class="entry" id="noirfonce">
@@ -579,7 +596,7 @@
 
   if (!films.length) {
     reel.innerHTML = '<div class="empty">The films did not load. Reload the page to try again.</div>';
-    document.getElementById("films").querySelector(".head").style.display = "none";
+    document.getElementById("media").querySelector(".head").style.display = "none";
     return;
   }
 

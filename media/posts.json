@@ -1022,6 +1022,16 @@
       "kind": "amplifier",
       "url": "https://x.com/iampamungkaski/status/2133598302683996642",
       "read": "2026-12-21"
+    },
+    {
+      "id": "2135767443742024079",
+      "account": "umia_finance",
+      "client": "Slop Cash",
+      "campaign": "Live on Umia",
+      "views": 2304,
+      "quoteOf": null,
+      "read": "2026-12-28",
+      "note": "The tile is the first 20.1 s of the 2:02 film, to \"About 1 in 4 is slop\"; the link opens the whole film."
     }
   ],
   "offX": [
@@ -1792,6 +1802,20 @@
             "src": "pursuit/archival-film-482738.mp4",
             "label": "Archival film",
             "href": "https://x.com/umia_finance/status/2133597181420482738"
+          }
+        ]
+      }
+    ],
+    "slopcash": [
+      {
+        "cat": "Film",
+        "note": "The first 20 seconds. The whole film is on X.",
+        "items": [
+          {
+            "poster": "slop-cash/live-on-umia-024079.jpg",
+            "src": "slop-cash/live-on-umia-024079.mp4",
+            "label": "Live on Umia",
+            "href": "https://x.com/umia_finance/status/2135767443742024079"
           }
         ]
       }
