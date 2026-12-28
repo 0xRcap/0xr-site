@@ -1031,7 +1031,7 @@
       "views": 2304,
       "quoteOf": null,
       "read": "2026-12-28",
-      "note": "The tile is the first 20.1 s of the 2:02 film, to \"About 1 in 4 is slop\"; the link opens the whole film. Slop Cash is a project on Umia, so it sits in the Umia entry like CardChase."
+      "note": "The tile is the first 20.1 s of the 2:02 film, to \"About 1 in 4 is slop\"; the link opens the whole film."
     }
   ],
   "offX": [
@@ -1709,7 +1709,7 @@
     "umia": [
       {
         "cat": "Film",
-        "note": "The films for CardChase and Slop Cash, and Umia’s own films.",
+        "note": "The launch film for CardChase, and Umia’s own films.",
         "items": [
           {
             "poster": "umia/cardchase-launch-935574.jpg",
@@ -1746,12 +1746,6 @@
             "src": "umia/new-site-and-app-422241.mp4",
             "label": "New site and app",
             "href": "https://x.com/umia_finance/status/2133275789810422241"
-          },
-          {
-            "poster": "slop-cash/live-on-umia-024079.jpg",
-            "src": "slop-cash/live-on-umia-024079.mp4",
-            "label": "Slop Cash, live on Umia",
-            "href": "https://x.com/umia_finance/status/2135767443742024079"
           }
         ]
       }
@@ -1808,6 +1802,20 @@
             "src": "pursuit/archival-film-482738.mp4",
             "label": "Archival film",
             "href": "https://x.com/umia_finance/status/2133597181420482738"
+          }
+        ]
+      }
+    ],
+    "slopcash": [
+      {
+        "cat": "Film",
+        "note": "The first 20 seconds. The whole film is on X.",
+        "items": [
+          {
+            "poster": "slop-cash/live-on-umia-024079.jpg",
+            "src": "slop-cash/live-on-umia-024079.mp4",
+            "label": "Live on Umia",
+            "href": "https://x.com/umia_finance/status/2135767443742024079"
           }
         ]
       }
