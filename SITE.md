@@ -1,6 +1,6 @@
 # 0xR site
 
-**The address is rdrygo.com from 2026-12-28** (his ruling: "i want to leave 0xr behind"). `0xr.io` and both `www` names forward to it. The share tags and the canonical link say rdrygo.com. The tab icon is the head of his pixel figure, drawn from `crew/rodrigo.model.js`, in place of the 0xR letters. The email on the page stays rodrigo@0xr.io until rodrigo@rdrygo.com receives mail.
+**The address is rdrygo.com from 2026-12-28** (his ruling: "i want to leave 0xr behind"). `0xr.io` and both `www` names forward to it. The share tags and the canonical link say rdrygo.com. The tab icon is the head of his pixel figure, drawn from `crew/rodrigo.model.js`, in place of the 0xR letters. The email on the page is hola@rdrygo.com (his choice, 2026-12-29), on iCloud. rodrigo@0xr.io still receives mail on Google.
 
 *The public face. Handoff note, rewritten 2026-10-20. The version before this one,
 written 2026-09-03 for the what/work/who site, is in git history.*
